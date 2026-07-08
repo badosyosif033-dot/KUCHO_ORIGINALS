@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kucho Originals · Sprint Growth Hacking 45 días</title>
+<style>
+:root{
+  --lime:#CDE70A;--lime-d:#a8bd00;--ink:#0c0c0c;--card:#1a1a1a;--panel:#141414;
+  --line:#2b2b2b;--line2:#333;--txt:#f2f2f2;--mut:#9a9a9a;--mut2:#6f6f6f;
+  --s1:#4aa3ff;--s2:#c07bff;--s3:#ff8a3d;--ok:#38d39f;--warn:#ffcf4a;--bad:#ff5d5d;--r:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--ink);color:var(--txt);line-height:1.55;font-size:14px}
+h1,h2,h3,h4{font-family:'Archivo','DM Sans',system-ui,sans-serif;line-height:1.15;letter-spacing:-.01em}
+a{color:var(--lime-d);text-decoration:none}a:hover{text-decoration:underline}
+::selection{background:var(--lime);color:#000}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2c2c2c;border-radius:6px}
+.wrap{display:flex;min-height:100vh}
+.side{width:252px;flex-shrink:0;background:linear-gradient(180deg,#0a0a0a,#111);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding-bottom:20px}
+.brand{padding:18px 18px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0a0a0a;z-index:5}
+.brand .logo{font-family:'Archivo';font-weight:800;font-size:21px;color:#fff}
+.brand .logo b{color:var(--lime)}
+.brand .sub{color:var(--mut);font-size:11px;margin-top:3px}
+.brand .tag{display:inline-block;margin-top:8px;font-size:10px;font-weight:800;color:#000;background:var(--lime);padding:3px 10px;border-radius:20px;letter-spacing:.03em}
+.nav{padding:12px 10px}
+.nav .grp{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut2);padding:12px 12px 6px}
+.nav button{width:100%;text-align:left;background:none;border:none;color:var(--mut);font-size:13.5px;font-family:inherit;padding:9px 12px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.15s;font-weight:500}
+.nav button .ic{width:20px;text-align:center;flex-shrink:0}
+.nav button:hover{background:#1a1a1a;color:#fff}
+.nav button.on{background:var(--lime);color:#000;font-weight:700}
+.main{flex:1;min-width:0}
+.topbar{padding:14px 34px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:rgba(12,12,12,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:4}
+.topbar .now h2{font-size:18px;color:#fff;font-weight:800}
+.topbar .now p{color:var(--mut);font-size:12px}
+.topbar .meta{display:flex;gap:20px;text-align:right}
+.topbar .meta .k{font-size:10px;color:var(--mut2);text-transform:uppercase;letter-spacing:.08em;display:block}
+.topbar .meta .v{font-size:13px;color:var(--lime);font-weight:700;display:block}
+.view{padding:26px 34px 70px;max-width:1200px;display:none;animation:fade .3s}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.h-lead{font-size:25px;font-weight:800;color:#fff;margin-bottom:4px}
+.h-sub{color:var(--mut);font-size:13.5px;margin-bottom:20px;max-width:780px}
+.sec-t{font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--lime-d);font-weight:700;margin:24px 0 12px;display:flex;align-items:center;gap:10px}
+.sec-t::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;gap:13px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}.side{display:none}.split{grid-template-columns:1fr!important}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px}
+.card.lg{padding:22px}.card h3{font-size:14.5px;color:#fff;margin-bottom:7px;font-weight:700}
+.card p{color:#cfcfcf;font-size:13.2px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 17px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lime)}
+.kpi .lab{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.kpi .num{font-family:'Archivo';font-weight:800;font-size:28px;color:#fff;margin-top:2px;line-height:1.1}
+.kpi .num small{font-size:13px;color:var(--lime);font-weight:700}
+.kpi .foot{font-size:11px;color:var(--mut2);margin-top:3px}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px}
+.pill.s1{background:rgba(74,163,255,.15);color:var(--s1)}.pill.s2{background:rgba(192,123,255,.15);color:var(--s2)}
+.pill.s3{background:rgba(255,138,61,.15);color:var(--s3)}.pill.lime{background:rgba(205,231,10,.16);color:var(--lime)}
+.pill.ok{background:rgba(56,211,159,.15);color:var(--ok)}.pill.warn{background:rgba(255,207,74,.15);color:var(--warn)}.pill.gray{background:#222;color:var(--mut)}
+ul.clean{list-style:none}ul.clean li{position:relative;padding-left:19px;margin-bottom:7px;color:#d3d3d3;font-size:13.1px}
+ul.clean li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;background:var(--lime);border-radius:50%}
+.tbl{width:100%;border-collapse:collapse;font-size:12.8px}
+.tbl th{text-align:left;background:#101010;color:var(--lime);text-transform:uppercase;font-size:10.3px;letter-spacing:.04em;padding:9px 11px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 11px;border-bottom:1px solid var(--line2);color:#d6d6d6;vertical-align:top}
+.tbl tr:hover td{background:#171717}
+.acc{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;background:var(--card)}
+.acc>summary{cursor:pointer;padding:13px 15px;list-style:none;display:flex;align-items:center;gap:12px;font-weight:600;color:#fff;font-size:13.8px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary .arw{margin-left:auto;transition:.2s;color:var(--lime)}
+.acc[open]>summary .arw{transform:rotate(90deg)}
+.acc>summary .idx{font-family:'Archivo';font-weight:800;color:var(--lime);font-size:12.5px;min-width:52px}
+.acc .body{padding:2px 15px 17px;border-top:1px solid var(--line)}
+.note{background:rgba(205,231,10,.06);border:1px solid rgba(205,231,10,.2);border-radius:12px;padding:13px 15px;font-size:12.8px;color:#e8e8e8}
+.note b{color:var(--lime)}
+.muted{color:var(--mut);font-size:12.3px}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag2{font-size:11px;background:#202020;border:1px solid var(--line2);color:#bdbdbd;padding:3px 9px;border-radius:7px}
+.btn{background:var(--lime);color:#000;border:none;border-radius:9px;padding:9px 15px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#dbf50f}.btn.sm{padding:6px 11px;font-size:12px}
+.inp{background:#101010;border:1px solid var(--line2);color:#eee;border-radius:8px;padding:8px 11px;font-family:inherit;font-size:13px;width:100%}
+.inp:focus{outline:1px solid var(--lime);border-color:var(--lime)}
+.copybtn{cursor:pointer;color:var(--mut);font-size:11px;border:1px solid var(--line2);padding:2px 7px;border-radius:6px;background:#161616}
+.copybtn:hover{color:var(--lime);border-color:var(--lime)}
+.split{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}
+.mob-nav{display:none}
+@media(max-width:900px){.mob-nav{display:flex;overflow-x:auto;gap:6px;padding:10px;background:#0a0a0a;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:6}
+.mob-nav button{white-space:nowrap;background:#181818;border:1px solid var(--line2);color:#ccc;padding:7px 12px;border-radius:20px;font-size:12px;font-family:inherit}
+.mob-nav button.on{background:var(--lime);color:#000;font-weight:700}}
+/* sprint-specific */
+.sprintbar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 4px}
+.sprintcol{border-radius:14px;padding:16px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.sprintcol .top{font-family:'Archivo';font-weight:800;font-size:15px;color:#fff}
+.sprintcol .days{font-size:11px;color:var(--mut);margin-bottom:8px}
+.sprintcol .bar{height:5px;border-radius:5px;background:#222;margin:10px 0}
+.sprintcol .bar i{display:block;height:100%;border-radius:5px}
+.wk{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px;background:var(--card)}
+.wk .wkh{display:flex;align-items:center;gap:10px;padding:11px 15px;background:#111;border-bottom:1px solid var(--line);font-weight:700;color:#fff;font-size:13.5px}
+.wk .wkh .d{font-family:'Archivo';font-weight:800;color:var(--lime);font-size:12px;background:#000;padding:3px 9px;border-radius:7px}
+.wk .wkb{padding:12px 15px}
+.day{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:8px 0;border-bottom:1px dashed #262626}
+.day:last-child{border-bottom:none}
+.day .dn{font-family:'Archivo';font-weight:800;color:var(--mut);font-size:12px}
+.ice td .barmini{height:6px;background:#222;border-radius:4px;overflow:hidden;min-width:44px}
+.ice td .barmini i{display:block;height:100%;background:var(--lime)}
+.stat{display:flex;gap:6px;align-items:center;font-size:12px}
+.stat .dot{width:9px;height:9px;border-radius:50%;background:var(--lime)}
+.prog{height:7px;border-radius:6px;background:#222;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--lime)}
+.mini{font-size:11.3px;color:var(--mut)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.flow .node{background:#161616;border:1px solid var(--line2);border-radius:9px;padding:8px 11px;font-size:12px;color:#eee}
+.flow .arr{color:var(--lime);font-weight:800}
+</style>
+</head>
+<body>
+<script>const PRODUCTS=[{n:"2002R New Balance Amarillo",g:"Unisex",m:"New Balance",c:"Running",h:"https://kuchooriginals.com/products/new-balance-2002rpb-unisex",p:295.0,a:599.9},
+{n:"2002R New Balance Azul / P\u00farpura",g:"Unisex",m:"New Balance",c:"Running",h:"https://kuchooriginals.com/products/new-balance-2002rpa-azul-purpura",p:299.9,a:599.9},
+{n:"327 New Balance Blanco",g:"Unisex",m:"New Balance",c:"Urbano",h:"https://kuchooriginals.com/products/new-balance-327cwb",p:279.9,a:379.9},
+{n:"327 New Balance Crema",g:"Unisex",m:"New Balance",c:"Urbano",h:"https://kuchooriginals.com/products/zapatillas-new-balance-327kb-unisex",p:279.9,a:379.9},
+{n:"327 New Balance Negro",g:"Unisex",m:"New Balance",c:"Urbano",h:"https://kuchooriginals.com/products/new-balance-unisex-327cbw-negro",p:279.9,a:379.9},
+{n:"Air Force 1 Mid '07 Nike",g:"Hombre",m:"Nike",c:"Urbano",h:"https://kuchooriginals.com/products/nike-air-force-1-mid-7",p:410.0,a:669.9},
+{n:"Air Force 1 Mid '07 Nike",g:"Hombre",m:"Nike",c:"Urbano",h:"https://kuchooriginals.com/products/nike-air-force-1-mid-8",p:410.0,a:639.9},
+{n:"Air Force 1 Mid '07 White Jade",g:"Unisex",m:"Nike",c:"Urbano",h:"https://kuchooriginals.com/products/nike-air-force-1-mid-07",p:399.99,a:669.9},
+{n:"Air Force 1 '07 Low Honeydew",g:"Mujer",m:"Nike",c:"Urbano",h:"https://kuchooriginals.com/products/nike-air-force-one-07-low-honeydew",p:372.0,a:529.9},
+{n:"Air Force 1 '07 LV8 Smoke Grey",g:"Unisex",m:"Nike",c:"Urbano",h:"https://kuchooriginals.com/products/nike-air-force-1-07-lv8-smoke-grey-unisex",p:380.0,a:599.9},
+{n:"Air Force 1 '07 Next Nature",g:"Mujer",m:"Nike",c:"Urbano",h:"https://kuchooriginals.com/products/nike-air-force-one-07-next-nature",p:372.0,a:529.9},
+{n:"Air Force 1 '07 Nike",g:"Hombre",m:"Nike",c:"Urbano",h:"https://kuchooriginals.com/products/nike-air-force-1-07",p:365.0,a:579.9},
+{n:"Air Force 1 '07 Houston Comets",g:"Mujer",m:"Nike",c:"Urbano",h:"https://kuchooriginals.com/products/nike-air-force-one-houston-comets-four-peat",p:375.0,a:539.9},
+{n:"Air Force 1 '07 White Emerald Rise",g:"Mujer",m:"Nike",c:"Urbano",h:"https://kuchooriginals.com/products/air-force-one-07-white-emerald-rise",p:372.0,a:529.0},
+{n:"Air Force 1 '07 Nike Negro",g:"Hombre",m:"Nike",c:"Urbano",h:"https://kuchooriginals.com/products/nike-air-force-1-07-negras",p:375.0,a:579.9},
+{n:"Base Trail Low Reebok",g:"Hombre",m:"Reebok",c:"Running",h:"https://kuchooriginals.com/products/base-trail-low-reebok-hombre",p:210.0,a:279.0},
+{n:"Base Trail Low Reebok",g:"Mujer",m:"Reebok",c:"Running",h:"https://kuchooriginals.com/products/reebok-base-trail-low-mujer",p:210.0,a:249.0},
+{n:"BB 4000 II Reebok",g:"Unisex",m:"Reebok",c:"Basketball",h:"https://kuchooriginals.com/products/zapatillas-bb-4000-ii-unisex-reebok",p:220.0,a:379.0},
+{n:"Belwave Reebok",g:"Mujer",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/reebok-belwave",p:195.0,a:249.0},
+{n:"Belwave Reebok Beige",g:"Unisex",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/reebok-belwave-beige",p:195.0,a:249.0},
+{n:"Belwave Reebok Beige",g:"Unisex",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/reebok-belwave-beige-unisex",p:195.0,a:249.0},
+{n:"Belwave Reebok Negro",g:"Unisex",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/reebok-belwave-negro-unisex",p:195.0,a:249.0},
+{n:"Charge Run Reebok Grey/Black",g:"Hombre",m:"Reebok",c:"Running",h:"https://kuchooriginals.com/products/reebok-charge-run-grey-black",p:195.0,a:249.0},
+{n:"Chimpunes Deportivo II Adidas",g:"Hombre",m:"Adidas",c:"F\u00fatbol",h:"https://kuchooriginals.com/products/chimpunes-deportivo-ii",p:107.0,a:199.0},
+{n:"Chimpunes Deportivo III Adidas",g:"Hombre",m:"Adidas",c:"F\u00fatbol",h:"https://kuchooriginals.com/products/chimpunes-deportivo-iii",p:107.0,a:199.0},
+{n:"Classic Leather Hexalite Reebok",g:"Hombre",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/classic-leather-hexalite-reebok",p:289.0,a:369.0},
+{n:"Classics ATR Chill Reebok",g:"Ni\u00f1os",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/classics-atr-chill-ninos",p:139.9,a:209.9},
+{n:"Classics SO Reebok",g:"Ni\u00f1os",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/reebok-classics-so-ninos",p:125.9,a:209.9},
+{n:"Classic Reebok BB1000",g:"Unisex",m:"Reebok",c:"Basketball",h:"https://kuchooriginals.com/products/classisc-reebok-bb1000-unisex",p:140.0,a:199.0},
+{n:"Club C 85 Vintage Classics 40th",g:"Unisex",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/club-c-85-vintage-classics-unisex-40th-aniversario",p:198.0,a:370.0},
+{n:"Club C Bulc CLN Reebok",g:"Unisex",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/reebok-classics-club-c-bulc-cln",p:170.0,a:349.0},
+{n:"Club C Extra Classics Reebok",g:"Mujer",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/club-c-extra-classics-reebok",p:184.9,a:349.0},
+{n:"Club C Extra Reebok",g:"Mujer",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/club-c-extra-reebok",p:189.0,a:349.0},
+{n:"Club C Revenge Classics Reebok",g:"Mujer",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/club-c-revenge-classics-reebok",p:219.9,a:299.0},
+{n:"Court Advance Classics Reebok",g:"Unisex",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/court-advance-classics-reebok-unisex",p:195.0,a:229.0},
+{n:"Court Advance Classic Reebok",g:"Unisex",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/court-advance-classisc-reebok-unisex",p:170.9,a:229.0},
+{n:"Court Clean Classics Reebok",g:"Unisex",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/court-clean-classics-reebok-unisex",p:129.9,a:180.0},
+{n:"Court Clean Classics Reebok",g:"Unisex",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/court-clean-classics-reebok-unisex-1",p:129.9,a:180.0},
+{n:"DMX Comfort Reebok",g:"Unisex",m:"Reebok",c:"Walking",h:"https://kuchooriginals.com/products/unisex-dmx-comfort-reebok",p:184.0,a:329.0},
+{n:"Energen Lux Reebok",g:"Mujer",m:"Reebok",c:"Running",h:"https://kuchooriginals.com/products/energen-lux-reebok",p:120.0,a:239.0},
+{n:"Extend Lite Trail Puma",g:"Unisex",m:"Puma",c:"Running",h:"https://kuchooriginals.com/products/puma-extend-lite-trail-unisex",p:215.0,a:289.0},
+{n:"Glide DMX Reebok",g:"Unisex",m:"Reebok",c:"Walking",h:"https://kuchooriginals.com/products/reebok-glide-dmx",p:148.5,a:299.0},
+{n:"Hammer Street Reebok",g:"Unisex",m:"Reebok",c:"Urbano",h:"https://kuchooriginals.com/products/hammer-street-reebok-unisex",p:219.9,a:379.0},
+{n:"Match Prime V2 Reebok",g:"Hombre",m:"Reebok",c:"F\u00fatbol",h:"https://kuchooriginals.com/products/reebok-match-prime-v2-1",p:167.0,a:220.0},
+{n:"Nanoflex Adventure TR 2 Reebok",g:"Mujer",m:"Reebok",c:"Training",h:"https://kuchooriginals.com/products/nanoflex-adventure-tr-2-reebook",p:174.9,a:329.0},
+{n:"Nanoflex TR 2 Reebok",g:"Hombre",m:"Reebok",c:"Training",h:"https://kuchooriginals.com/products/nanoflex-tr-2-reebok",p:169.0,a:299.0},
+{n:"Nanoflex TR 2 Reebok",g:"Mujer",m:"Reebok",c:"Training",h:"https://kuchooriginals.com/products/nanoflex-tr-2-reebok-2",p:149.9,a:299.0},
+{n:"NFX Trainer 2 Reebok",g:"Hombre",m:"Reebok",c:"Training",h:"https://kuchooriginals.com/products/nfx-trainer-2-hombre-training",p:198.0,a:259.0},
+{n:"NFX Trainer Reebok",g:"Mujer",m:"Reebok",c:"Training",h:"https://kuchooriginals.com/products/reebok-nfx-trainer",p:210.0,a:249.0}];</script>
+<div class="wrap">
+<aside class="side">
+  <div class="brand">
+    <div class="logo"><b>K</b>UCHO <span style="color:var(--lime)">ORIGINALS</span></div>
+    <div class="sub">Sprint de Growth Hacking</div>
+    <div class="tag">45 DÍAS · ALTO IMPACTO</div>
+  </div>
+  <nav class="nav" id="nav">
+    <div class="grp">Sprint</div>
+    <button data-v="resumen" class="on"><span class="ic">▟</span> Diagnóstico &amp; North Star</button>
+    <button data-v="roadmap"><span class="ic">🗺</span> Roadmap 45 días</button>
+    <button data-v="growth"><span class="ic">🚀</span> Growth Lab (experimentos)</button>
+    <div class="grp">Ejecución</div>
+    <button data-v="piezas"><span class="ic">▦</span> Piezas &amp; Ideas</button>
+    <button data-v="guiones"><span class="ic">🎬</span> Guiones (reels/videos)</button>
+    <button data-v="procesos"><span class="ic">⚙</span> Optimizar procesos</button>
+    <div class="grp">Canales</div>
+    <button data-v="seo"><span class="ic">🔎</span> SEO &amp; Alcance</button>
+    <button data-v="retencion"><span class="ic">♺</span> Retención · CRM</button>
+    <button data-v="ads"><span class="ic">◎</span> Meta Ads (S/800)</button>
+    <div class="grp">Datos</div>
+    <button data-v="competencia"><span class="ic">⚔</span> Competencia</button>
+    <button data-v="productos"><span class="ic">🔗</span> Hipervínculos</button>
+    <button data-v="kpis"><span class="ic">📊</span> Tablero KPIs</button>
+  </nav>
+</aside>
+
+<div class="main">
+<div class="mob-nav" id="mobnav"></div>
+<div class="topbar">
+  <div class="now"><h2 id="tt">Diagnóstico &amp; North Star</h2><p id="ts">El punto de partida del sprint</p></div>
+  <div class="meta">
+    <div><span class="k">Duración</span><span class="v">45 días · 3 sprints</span></div>
+    <div><span class="k">North Star</span><span class="v">Consultas que compran</span></div>
+    <div><span class="k">Ads</span><span class="v">S/ 800 / mes</span></div>
+  </div>
+</div>
+
+<!-- ============ RESUMEN ============ -->
+<section class="view on" id="resumen">
+  <div class="h-lead">Sprint de Growth Hacking · 45 días</div>
+  <p class="h-sub">Un plan intensivo y medible para arrancar con fuerza: montar la base técnica, viralizar contenido, optimizar procesos y convertir la confianza que Kucho ya genera en ventas rastreables. Todo construido sobre los datos reales del brief y del catálogo de la tienda.</p>
+
+  <div class="grid g4">
+    <div class="kpi"><div class="lab">Ventas hoy</div><div class="num">30 <small>pares/mes</small></div><div class="foot">Objetivo 45d: 30 → 42+</div></div>
+    <div class="kpi"><div class="lab">Recompra</div><div class="num">60<small>%</small></div><div class="foot">Palanca #1 sin costo de pauta</div></div>
+    <div class="kpi"><div class="lab">Ticket</div><div class="num">S/ 235</div><div class="foot">Subir con 2° par / combos</div></div>
+    <div class="kpi"><div class="lab">Catálogo</div><div class="num">80 <small>modelos</small></div><div class="foot">Con 25–51% off reales</div></div>
+  </div>
+
+  <div class="sec-t">La North Star del sprint</div>
+  <div class="note">
+    <b>Métrica única que guía los 45 días: "consultas que compran" (leads calificados que cierran).</b> No perseguimos seguidores ni likes: perseguimos conversaciones con intención real de compra por WhatsApp y web. El error del pasado fue traer curiosos; este sprint está diseñado para traer compradores y medir cada paso.
+  </div>
+
+  <div class="sec-t">Diagnóstico exprés (dónde ganamos rápido)</div>
+  <div class="split">
+    <div class="card lg">
+      <h3>Lo que ya funciona (acelerar)</h3>
+      <ul class="clean">
+        <li><b>Contenido educativo convierte</b> más que la foto de producto — es el formato ancla del sprint.</li>
+        <li><b>60% de recompra</b>: base fiel lista para WhatsApp/email y prueba social.</li>
+        <li><b>Producto estrella claro</b> (running negro) para anclar campañas y ofertas.</li>
+        <li><b>Catálogo con descuentos reales</b> + envío gratis desde S/300 + 3 cuotas sin interés.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Lo que frena (arreglar en Sprint 1)</h3>
+      <ul class="clean">
+        <li>Sin métricas ni CRM → imposible optimizar.</li>
+        <li>Pixel/CAPI/catálogo a medio configurar.</li>
+        <li>Pauta previa = leads no calificados.</li>
+        <li>Publicación irregular por carga operativa.</li>
+        <li>Web Shopify con tráfico casi nulo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-t">Quick wins · primeros 7 días</div>
+  <div class="grid g3">
+    <div class="card"><span class="pill ok">Día 1–2</span><h3 style="margin-top:7px">Arreglar el rastreo</h3><p>Pixel + API de Conversiones + GA4 + catálogo conectados a Shopify. Sin esto, nada se puede medir ni optimizar.</p></div>
+    <div class="card"><span class="pill ok">Día 2–3</span><h3 style="margin-top:7px">Bloque de grabación</h3><p>1 sesión = 6 reels + fotos para 4 posts + material para 10 historias. Munición para 2 semanas.</p></div>
+    <div class="card"><span class="pill ok">Día 3–4</span><h3 style="margin-top:7px">Optimizar bio y WhatsApp</h3><p>Bio con propuesta clara + link, catálogo de WhatsApp Business y respuestas rápidas guardadas.</p></div>
+    <div class="card"><span class="pill ok">Día 4–5</span><h3 style="margin-top:7px">Primer reel educativo</h3><p>"Cómo detectar una zapatilla original" — el formato que ya sabemos que engancha. Se vuelve plantilla.</p></div>
+    <div class="card"><span class="pill ok">Día 5–6</span><h3 style="margin-top:7px">Base de clientes</h3><p>Volcar clientes en una hoja/CRM simple para activar recompra y referidos desde ya.</p></div>
+    <div class="card"><span class="pill ok">Día 6–7</span><h3 style="margin-top:7px">Ads de alcance ON</h3><p>Encender la 1ª campaña de video a público frío afín con S/8–10/día. Empezar a aprender.</p></div>
+  </div>
+
+  <div class="sec-t">La tesis del sprint (cómo encaja todo)</div>
+  <div class="flow">
+    <span class="node">Base técnica + rastreo</span><span class="arr">→</span>
+    <span class="node">Contenido educativo en bloque</span><span class="arr">→</span>
+    <span class="node">Viralidad (growth loops)</span><span class="arr">→</span>
+    <span class="node">Ads que califican</span><span class="arr">→</span>
+    <span class="node">Cierre WhatsApp/Web</span><span class="arr">→</span>
+    <span class="node">Recompra + referidos</span>
+  </div>
+  <p class="muted" style="margin-top:6px">Web, correo, mensajes, Meta Ads (S/800) y orgánico funcionando como un solo motor, con procesos optimizados para producir más en menos tiempo.</p>
+</section>
+
+<!-- ============ ROADMAP 45 DÍAS ============ -->
+<section class="view" id="roadmap">
+  <div class="h-lead">Roadmap · 45 días en 3 sprints</div>
+  <p class="h-sub">Cada sprint de 15 días tiene un objetivo claro del embudo, entregables concretos y una meta medible. Ritmo alto, decisiones con datos y ajuste cada 15 días.</p>
+
+  <div class="sprintbar">
+    <div class="sprintcol" style="border-top:3px solid var(--s1)">
+      <div class="top">Sprint 1</div><div class="days">Días 1–15 · TOFU</div>
+      <span class="pill s1">Setup &amp; Alcance</span>
+      <div class="bar"><i style="width:100%;background:var(--s1)"></i></div>
+      <p class="mini">Base técnica, contenido educativo en bloque, primeros experimentos. Objetivo: <b style="color:#fff">alcance + audiencia de calidad</b>.</p>
+    </div>
+    <div class="sprintcol" style="border-top:3px solid var(--s2)">
+      <div class="top">Sprint 2</div><div class="days">Días 16–30 · MOFU</div>
+      <span class="pill s2">Tracción &amp; Confianza</span>
+      <div class="bar"><i style="width:100%;background:var(--s2)"></i></div>
+      <p class="mini">Comparativas, reseñas, retargeting, flujos de retención. Objetivo: <b style="color:#fff">consultas calificadas</b>.</p>
+    </div>
+    <div class="sprintcol" style="border-top:3px solid var(--s3)">
+      <div class="top">Sprint 3</div><div class="days">Días 31–45 · BOFU</div>
+      <span class="pill s3">Conversión &amp; Escala</span>
+      <div class="bar"><i style="width:100%;background:var(--s3)"></i></div>
+      <p class="mini">Ofertas, urgencia, escalar ganadores, empujar web. Objetivo: <b style="color:#fff">ventas rastreables + ROAS</b>.</p>
+    </div>
+  </div>
+
+  <div class="sec-t">Sprint 1 · Días 1–15 · Setup &amp; Alcance <span class="pill s1">TOFU</span></div>
+  <div class="wk">
+    <div class="wkh"><span class="d">Semana 1</span> Cimientos + arranque</div>
+    <div class="wkb">
+      <div class="day"><div class="dn">D1-2</div><div>Configurar Meta Business, Pixel, <b>CAPI</b>, GA4 y catálogo en Shopify. Auditoría exprés de redes y web.</div></div>
+      <div class="day"><div class="dn">D3</div><div>Definir identidad mínima (paleta lima/negro, tono, plantillas). Optimizar bio, WhatsApp Business y respuestas rápidas.</div></div>
+      <div class="day"><div class="dn">D4-5</div><div><b>1ª sesión de grabación en bloque</b>: 6 reels + fotos posts + historias. Publicar 1er reel educativo.</div></div>
+      <div class="day"><div class="dn">D6-7</div><div>Volcar base de clientes (CRM simple). Encender <b>Ads de Alcance</b> (video, público frío afín).</div></div>
+    </div>
+  </div>
+  <div class="wk">
+    <div class="wkh"><span class="d">Semana 2</span> Ritmo + primeros datos</div>
+    <div class="wkb">
+      <div class="day"><div class="dn">D8-10</div><div>Publicar según grilla (reels/carruseles/historias). Lanzar <b>reto UGC "Estrena tus Kucho"</b>.</div></div>
+      <div class="day"><div class="dn">D11-12</div><div>Activar <b>Broadcast "Kucho VIP"</b> con la base fiel. Primer mensaje de reactivación.</div></div>
+      <div class="day"><div class="dn">D13-14</div><div>2ª sesión de grabación en bloque. Test A/B de ganchos en reels.</div></div>
+      <div class="day"><div class="dn">D15</div><div><b>Revisión Sprint 1:</b> qué reel tuvo más retención, CPM, primeras consultas. Ajustar.</div></div>
+    </div>
+  </div>
+
+  <div class="sec-t">Sprint 2 · Días 16–30 · Tracción &amp; Confianza <span class="pill s2">MOFU</span></div>
+  <div class="wk">
+    <div class="wkh"><span class="d">Semana 3</span> Consideración</div>
+    <div class="wkb">
+      <div class="day"><div class="dn">D16-18</div><div>Carruseles guía ("tu zapatilla según el uso", tallas) + comparativas en reel. Publicar reseñas reales.</div></div>
+      <div class="day"><div class="dn">D19-21</div><div>Encender <b>Ads de Mensajes (WhatsApp)</b> con preguntas de filtro para calificar intención.</div></div>
+    </div>
+  </div>
+  <div class="wk">
+    <div class="wkh"><span class="d">Semana 4</span> Confianza + retención</div>
+    <div class="wkb">
+      <div class="day"><div class="dn">D22-24</div><div>Serie de UGC/testimonios. Post-venta a 48h pidiendo reseña/foto (genera más UGC).</div></div>
+      <div class="day"><div class="dn">D25-27</div><div>Activar <b>retargeting</b> (vieron producto/visitaron web). 3ª sesión de grabación.</div></div>
+      <div class="day"><div class="dn">D28-30</div><div>Campaña de <b>referidos "Trae a un pata"</b>. <b>Revisión Sprint 2:</b> costo/consulta calificada, guardados, clics a web.</div></div>
+    </div>
+  </div>
+
+  <div class="sec-t">Sprint 3 · Días 31–45 · Conversión &amp; Escala <span class="pill s3">BOFU</span></div>
+  <div class="wk">
+    <div class="wkh"><span class="d">Semana 5</span> Empuje comercial</div>
+    <div class="wkb">
+      <div class="day"><div class="dn">D31-33</div><div>Campaña de oferta con <b>urgencia</b> (stock limitado, countdown en historias). Empujar producto estrella.</div></div>
+      <div class="day"><div class="dn">D34-37</div><div>Escalar los <b>2-3 creativos ganadores</b> a campaña de Conversión/Catálogo. Push a la web Shopify.</div></div>
+    </div>
+  </div>
+  <div class="wk">
+    <div class="wkh"><span class="d">Semana 6+</span> Cierre + próximo ciclo</div>
+    <div class="wkb">
+      <div class="day"><div class="dn">D38-41</div><div>Testimonios de ventas del sprint como prueba social. Segunda ola de reactivación a clientes.</div></div>
+      <div class="day"><div class="dn">D42-44</div><div>Optimizar fichas de producto top (SEO) y recuperación de carritos por email.</div></div>
+      <div class="day"><div class="dn">D45</div><div><b>Cierre del sprint:</b> reporte de ROAS, pares vendidos, ventas web, aprendizajes y grilla del próximo ciclo.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GROWTH LAB ============ -->
+<section class="view" id="growth">
+  <div class="h-lead">Growth Lab · experimentos de viralización</div>
+  <p class="h-sub">El growth hacking es el corazón del sprint: muchos experimentos rápidos y baratos, medimos, y escalamos solo lo que funciona. Priorizamos con scoring ICE (Impacto · Confianza · Facilidad).</p>
+
+  <div class="sec-t">Backlog de experimentos (ordenados por prioridad ICE)</div>
+  <table class="tbl ice">
+    <tr><th>#</th><th>Experimento</th><th>Palanca</th><th>ICE</th><th>Sprint</th></tr>
+    <tr><td>1</td><td>Reel "detecta una réplica" (educación + polémica suave)</td><td>Viralidad / guardados</td><td><div class="barmini"><i style="width:92%"></i></div></td><td><span class="pill s1">S1</span></td></tr>
+    <tr><td>2</td><td>Reto UGC "Estrena tus Kucho" + sorteo por etiquetar</td><td>UGC / alcance a red del cliente</td><td><div class="barmini"><i style="width:88%"></i></div></td><td><span class="pill s1">S1</span></td></tr>
+    <tr><td>3</td><td>Broadcast "Kucho VIP" (novedades primero)</td><td>Recompra / sin costo pauta</td><td><div class="barmini"><i style="width:86%"></i></div></td><td><span class="pill s1">S1</span></td></tr>
+    <tr><td>4</td><td>Retargeting a quienes vieron producto/web</td><td>Conversión barata</td><td><div class="barmini"><i style="width:84%"></i></div></td><td><span class="pill s2">S2</span></td></tr>
+    <tr><td>5</td><td>Referidos "Trae a un pata" (descuento mutuo)</td><td>Boca a boca medible</td><td><div class="barmini"><i style="width:80%"></i></div></td><td><span class="pill s2">S2</span></td></tr>
+    <tr><td>6</td><td>Carrusel comparativo original vs réplica</td><td>Consideración / confianza</td><td><div class="barmini"><i style="width:78%"></i></div></td><td><span class="pill s2">S2</span></td></tr>
+    <tr><td>7</td><td>Colab canje con micro-influencer local (Lima Sur)</td><td>Alcance afín barato</td><td><div class="barmini"><i style="width:72%"></i></div></td><td><span class="pill s2">S2</span></td></tr>
+    <tr><td>8</td><td>Oferta con countdown en historias (urgencia)</td><td>Conversión</td><td><div class="barmini"><i style="width:70%"></i></div></td><td><span class="pill s3">S3</span></td></tr>
+    <tr><td>9</td><td>Recuperación de carrito por email (Shopify)</td><td>Ventas web recuperadas</td><td><div class="barmini"><i style="width:66%"></i></div></td><td><span class="pill s3">S3</span></td></tr>
+  </table>
+
+  <div class="sec-t">El growth loop de Kucho</div>
+  <div class="flow">
+    <span class="node">Reel educativo viral</span><span class="arr">→</span>
+    <span class="node">Seguidores de calidad</span><span class="arr">→</span>
+    <span class="node">Caja de preguntas → consultas</span><span class="arr">→</span>
+    <span class="node">Cierre WhatsApp</span><span class="arr">→</span>
+    <span class="node">Cliente sube UGC etiquetando</span><span class="arr">↻</span>
+  </div>
+  <p class="muted">Cada cliente feliz alimenta el alcance del siguiente. Cada vuelta del loop baja el costo de adquisición.</p>
+
+  <div class="sec-t">Reglas del laboratorio</div>
+  <div class="grid g3">
+    <div class="card"><h3>1 experimento/semana mínimo</h3><p>Hipótesis clara → métrica → resultado en 7 días. Sin parálisis por análisis.</p></div>
+    <div class="card"><h3>Doblar lo que gana</h3><p>El reel/creativo con mejor retención se convierte en plantilla y se reproduce con variaciones.</p></div>
+    <div class="card"><h3>Matar lo que no</h3><p>Si a los 7 días no mueve la métrica, se descarta sin apego. El tiempo es el recurso escaso.</p></div>
+  </div>
+</section>
+<!-- ============ PIEZAS ============ -->
+<section class="view" id="piezas">
+  <div class="h-lead">Piezas del sprint &amp; 3 ideas por cada una</div>
+  <p class="h-sub">Producción para 45 días (≈1,5 ciclos del contrato), con ideas concretas listas para grabar. Cada idea trae gancho, formato y CTA, etiquetada por sprint del embudo.</p>
+
+  <div class="grid g4">
+    <div class="kpi"><div class="lab">Reels</div><div class="num">18 <small>/45d</small></div><div class="foot">12/mes · el motor de alcance</div></div>
+    <div class="kpi"><div class="lab">Carruseles</div><div class="num">14 <small>/45d</small></div><div class="foot">9/mes · guías y comparativas</div></div>
+    <div class="kpi"><div class="lab">Posts</div><div class="num">9 <small>/45d</small></div><div class="foot">6/mes · producto y marca</div></div>
+    <div class="kpi"><div class="lab">Historias</div><div class="num">18+ <small>/45d</small></div><div class="foot">Casi diarias · cierre y links</div></div>
+  </div>
+
+  <div class="sec-t">🎬 Reels · el 60% del esfuerzo de alcance</div>
+  <div class="grid g3">
+    <div class="card"><span class="pill s1">S1 · Educar</span><h3 style="margin-top:8px">"3 señales de que es 100% original"</h3><p><b>Gancho:</b> "Así detectas una réplica 👟". <b>Formato:</b> plano cerrado + texto, ritmo rápido. <b>CTA:</b> "Guárdalo para tu próxima compra".</p></div>
+    <div class="card"><span class="pill s2">S2 · Comparar</span><h3 style="margin-top:8px">"Running vs Urbana: ¿cuál te conviene?"</h3><p><b>Gancho:</b> "No compres la equivocada". <b>Formato:</b> split de 2 modelos reales. <b>CTA:</b> "Te ayudamos a elegir".</p></div>
+    <div class="card"><span class="pill s3">S3 · Vender</span><h3 style="margin-top:8px">"El running negro que todos piden"</h3><p><b>Gancho:</b> "Se agota siempre por esto 👇". <b>Formato:</b> producto estrella 360°. <b>CTA:</b> "Link en bio · envío gratis +S/300".</p></div>
+    <div class="card"><span class="pill s1">S1 · Trend</span><h3 style="margin-top:8px">Trend viral adaptado a zapatillas</h3><p><b>Gancho:</b> audio del momento + transición. <b>Formato:</b> sumarse a un trend. <b>CTA:</b> "Síguenos para más".</p></div>
+    <div class="card"><span class="pill s2">S2 · Confianza</span><h3 style="margin-top:8px">Unboxing real de un pedido</h3><p><b>Gancho:</b> "Así te llega tu Kucho 📦". <b>Formato:</b> empaque + detalle de originalidad. <b>CTA:</b> "Pídela hoy".</p></div>
+    <div class="card"><span class="pill s3">S3 · UGC</span><h3 style="margin-top:8px">Cliente estrenando / testimonio</h3><p><b>Gancho:</b> "Mira cómo le quedaron a…". <b>Formato:</b> video del cliente. <b>CTA:</b> "Tú puedes ser el siguiente".</p></div>
+  </div>
+
+  <div class="sec-t">▦ Carruseles · consideración y SEO de perfil</div>
+  <div class="grid g3">
+    <div class="card"><span class="pill s2">S2</span><h3 style="margin-top:8px">"La zapatilla ideal según para qué la usas"</h3><p>Slide por uso (correr/gym/diario/salir) con 1 modelo real y precio. <b>Cierre:</b> "¿Cuál va contigo?".</p></div>
+    <div class="card"><span class="pill s1">S1</span><h3 style="margin-top:8px">"5 mitos de las zapatillas originales"</h3><p>Mito → verdad por slide. Ataca la duda de autenticidad. <b>Cierre:</b> "Guárdalo y compártelo".</p></div>
+    <div class="card"><span class="pill s3">S3</span><h3 style="margin-top:8px">"Top 5 más vendidas de la semana"</h3><p>Ranking con foto, nombre y precio con descuento. <b>Cierre:</b> "Stock limitado".</p></div>
+    <div class="card"><span class="pill s2">S2</span><h3 style="margin-top:8px">"Cómo saber tu talla (H/M)"</h3><p>Tabla H 40–44 / M 35.5–38.5 + tips. Resuelve objeción real. <b>Cierre:</b> "Te asesoramos".</p></div>
+    <div class="card"><span class="pill s2">S2</span><h3 style="margin-top:8px">"Original vs réplica: mira esto"</h3><p>Comparativa durabilidad/garantía/experiencia. <b>Cierre:</b> "Invierte una vez, bien".</p></div>
+    <div class="card"><span class="pill s2">S2</span><h3 style="margin-top:8px">"3 looks con una Air Force 1"</h3><p>Versatilidad del modelo estrella urbano. <b>Cierre:</b> "¿Cuál look prefieres?".</p></div>
+  </div>
+
+  <div class="sec-t">▣ Posts &amp; ◍ Historias · confianza diaria y cierre</div>
+  <div class="grid g3">
+    <div class="card"><span class="pill s3">Post · Venta</span><h3 style="margin-top:8px">Producto del mes con oferta</h3><p>Foto limpia + precio tachado/nuevo + beneficios. CTA a WhatsApp/web.</p></div>
+    <div class="card"><span class="pill s2">Post · Confianza</span><h3 style="margin-top:8px">Testimonio destacado</h3><p>Cliente feliz + cita. Refuerza el 60% de recompra como prueba social.</p></div>
+    <div class="card"><span class="pill s1">Post · Marca</span><h3 style="margin-top:8px">"Qué significa Kucho Originals"</h3><p>Historia del nombre + 100% original. Humaniza y diferencia.</p></div>
+    <div class="card"><span class="pill s3">Historia · Cierre</span><h3 style="margin-top:8px">"Quedan pocas" + link</h3><p>Modelo del día + sticker de urgencia + CTA a WhatsApp.</p></div>
+    <div class="card"><span class="pill s2">Historia · Interacción</span><h3 style="margin-top:8px">Encuesta "esta o esta"</h3><p>Sticker entre 2 modelos. Sube interacción y da data de preferencia.</p></div>
+    <div class="card"><span class="pill s2">Historia · Asesor</span><h3 style="margin-top:8px">Caja de preguntas "asesor Kucho"</h3><p>"Pregúntame qué zapatilla te conviene". Posiciona el rol de asesor.</p></div>
+  </div>
+
+  <div class="note" style="margin-top:16px"><b>Clave de velocidad:</b> no se produce pieza por pieza. Se graba <b>en bloque</b> (ver pestaña "Optimizar procesos"): 1 sesión = casi 2 semanas de contenido. Así se cumplen las 18 reels + 14 carruseles + 9 posts sin frenar la operación.</div>
+</section>
+
+<!-- ============ GUIONES ============ -->
+<section class="view" id="guiones">
+  <style>
+  .gmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+  .ghook{background:rgba(255,138,61,.08);border:1px solid rgba(255,138,61,.28);border-radius:9px;padding:9px 12px;margin:8px 0 10px;color:#f0e0d4;font-size:12.6px}
+  .ghook b{color:var(--s3)}
+  .ghook .dlg{display:block;margin-top:4px;color:#fff;font-style:italic}
+  .gsc{display:grid;grid-template-columns:34px 82px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed #262626;align-items:start}
+  .gsc:last-child{border-bottom:none}
+  .gsc .sn{font-family:'Archivo';font-weight:800;color:var(--lime);font-size:13px;padding-top:1px}
+  .gsc .acc-txt{font-size:12.4px;color:var(--mut)}
+  .gsc .dlg{font-size:13.2px;color:#f0f0f0;margin-top:3px}
+  .gsc .dlg b{color:var(--lime);font-style:normal}
+  .vtag{font-size:9.5px;font-weight:800;padding:3px 6px;border-radius:6px;text-align:center;letter-spacing:.03em;white-space:nowrap;display:inline-block}
+  .vtag.vo{background:rgba(74,163,255,.16);color:var(--s1)}
+  .vtag.on{background:rgba(205,231,10,.16);color:var(--lime)}
+  .vtag.mix{background:rgba(192,123,255,.16);color:var(--s2)}
+  .gcta{margin-top:10px;font-size:12.6px;color:#e8e8e8;background:rgba(205,231,10,.06);border:1px solid rgba(205,231,10,.2);border-radius:9px;padding:9px 12px}
+  .gcta b{color:var(--lime)}
+  .glegend{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 16px;font-size:11.5px;color:var(--mut)}
+  </style>
+  <div class="h-lead">Guiones · 16 reels con diálogo, listos para grabar en tienda</div>
+  <p class="h-sub">Cada guion trae 6-7 escenas con el <b style="color:#fff">diálogo exacto a decir</b> (🎙), hook de retención en los primeros 2 segundos, indicación de voz en off (VO) u on cam (ON), la acción/plano y el texto en pantalla. Todo se graba en la tienda y usa productos reales del catálogo, con metodología de copy (AIDA · Dolor-Solución-Autoridad · Prueba social · Urgencia).</p>
+  <div class="glegend">
+    <span><span class="vtag on">ON</span> On cam (habla a cámara)</span>
+    <span><span class="vtag vo">VO</span> Voz en off (narra)</span>
+    <span><span class="vtag mix">MIX</span> Combinado</span>
+    <span>🎙 = lo que se dice · 📍 rodaje en tienda (C.C. Kiwi, Chorrillos)</span>
+  </div>
+  <div class="sec-t">🔵 TOFU · Alcance & Autoridad (Sprint 1)</div>
+  <details class="acc"><summary><span class="idx">R-01</span> Cómo detectar una zapatilla original en 15s <span class="pill s1">Autoridad</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 18-22s</span>
+        <span class="tag2">👟 Nike Air Force 1 &#x27;07</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Trending rápido / beat marcado</span>
+        <span class="tag2">TOFU · Sprint 1</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Primer plano de la Air Force en mano dentro de la tienda. Texto: “¿ORIGINAL o RÉPLICA? 👇”<span class="dlg">🎙 “Antes de comprar zapatillas, mira estas 3 señales…”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Vendedor(a) sostiene la Air Force frente a cámara. Texto: “3 señales en 15 seg ⏱️”</div><div class="dlg"><b>🎙</b> “Te enseño a reconocer una zapatilla 100% original en 15 segundos.”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Plano detalle de costuras y materiales. Texto: “1. Costuras perfectas”</div><div class="dlg"><b>🎙</b> “Uno: las costuras. En una original son limpias, parejas, sin hilos sueltos.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Zoom a la etiqueta interior / código / caja original. Texto: “2. Código y caja real”</div><div class="dlg"><b>🎙</b> “Dos: la etiqueta y el código. Siempre coinciden con la caja original de la marca.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Flexión de la zapatilla mostrando amortiguación. Texto: “3. Se siente distinta”</div><div class="dlg"><b>🎙</b> “Tres: cómo se siente. El material y la amortiguación de una original se notan al toque.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Vendedor(a) mira a cámara sosteniendo el par. Texto: “Si falla una… es réplica”</div><div class="dlg"><b>🎙</b> “Si una de estas señales falla, no es original.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag mix">MIX</span></div><div><div class="acc-txt">Montaje rápido de varios modelos en repisa de la tienda. Texto: “Todas 100% originales ✅”</div><div class="dlg"><b>🎙</b> “Aquí en Kucho todas nuestras zapatillas son 100% originales, con garantía.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre: logo + WhatsApp en pantalla. Texto: “Te asesoramos 👟”</div><div class="dlg"><b>🎙</b> “¿Buscas un modelo? Escríbenos y te ayudamos a elegir.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Escríbenos y te ayudamos a elegir 👟<br><b>Copy sugerido:</b> Cero réplicas, cero dudas ✅ En Kucho Originals cada par es 100% original y con garantía. #ZapatillasOriginales #Perú</div>
+    </div>
+  </details>
+  <details class="acc"><summary><span class="idx">R-02</span> 5 mitos sobre las zapatillas originales <span class="pill s3">Dolor · Solución · Autoridad</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 20-25s</span>
+        <span class="tag2">👟 Varios (repisa de tienda)</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Beat medio / curioso</span>
+        <span class="tag2">TOFU · Sprint 1</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Cara a cámara, gesto de negación. Texto: “Esto que crees… es MENTIRA”<span class="dlg">🎙 “Si crees esto de las zapatillas originales, te están mintiendo.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Presentador en tienda. Texto: “❌ Mito 1: original = carísimo”</div><div class="dlg"><b>🎙</b> “Mito uno: que lo original es carísimo. Falso.”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Muestra modelos con su precio y descuento. Texto: “Desde S/120 y en cuotas”</div><div class="dlg"><b>🎙</b> “Tenemos originales desde ciento veinte soles y hasta en tres cuotas sin interés.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Toma dos modelos. Texto: “❌ Mito 2: todas se ven iguales”</div><div class="dlg"><b>🎙</b> “Mito dos: que una réplica se ve igual. Para nada.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Detalle de acabados originales vs genérico. Texto: “La calidad se nota y dura”</div><div class="dlg"><b>🎙</b> “La original te dura años; la réplica se despega en semanas.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Mira a cámara. Texto: “❌ Mito 3: comprar online es inseguro”</div><div class="dlg"><b>🎙</b> “Mito tres: que comprar online es un riesgo.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Empaque + envío a provincia. Texto: “Envíos seguros a todo el Perú”</div><div class="dlg"><b>🎙</b> “Nosotros enviamos a todo el Perú con seguimiento y compra segura.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre a cámara. Texto: “Ya lo sabes 🔖”</div><div class="dlg"><b>🎙</b> “Ya lo sabes: guárdalo para tu próxima compra.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Guárdalo y compártelo 🔖<br><b>Copy sugerido:</b> Deja de creer mitos 🙅 Originales, con garantía y a precios reales. Te asesoramos sin compromiso.</div>
+    </div>
+  </details>
+  <details class="acc"><summary><span class="idx">R-03</span> La razón por la que el running negro es #1 <span class="pill s1">Educativo / AIDA</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 15-20s</span>
+        <span class="tag2">👟 Running negro (Reebok Nanoflex TR 2 / Base Trail)</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Beat energético</span>
+        <span class="tag2">TOFU · Sprint 1</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Plano cenital de varias running negras en la tienda. Texto: “La #1 en ventas 🔥”<span class="dlg">🎙 “Esta es la zapatilla que más nos piden… y no es casualidad.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Vendedor(a) toma una running negra. Texto: “¿Por qué la negra gana?”</div><div class="dlg"><b>🎙</b> “¿Por qué la running negra siempre gana? Tres razones.”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Detalle suela + amortiguación. Texto: “1. Cómoda para todo”</div><div class="dlg"><b>🎙</b> “Una: es cómoda para entrenar y también para todo el día.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">La zapatilla combinada con jean y con buzo. Texto: “2. Combina con todo”</div><div class="dlg"><b>🎙</b> “Dos: el negro combina con cualquier outfit, deportivo o casual.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Primer plano del material. Texto: “3. No se ensucia como la blanca”</div><div class="dlg"><b>🎙</b> “Y tres: no se te ensucia como una blanca, la usas sin miedo.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Muestra el par al lente. Texto: “Por eso vuela 🔥”</div><div class="dlg"><b>🎙</b> “Por eso vuela del stock cada semana.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag mix">MIX</span></div><div><div class="acc-txt">Precio en pantalla + cuotas. Texto: “Original · cuotas · envío gratis +S/300”</div><div class="dlg"><b>🎙</b> “Y es 100% original, en cuotas y con envío gratis desde trescientos soles.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre. Texto: “Aparta la tuya 👟”</div><div class="dlg"><b>🎙</b> “Aparta la tuya antes que se agote.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Escríbenos por la tuya 👟<br><b>Copy sugerido:</b> La favorita por algo 🔥 Running negra: cómoda, versátil y 100% original. ¿La quieres?</div>
+    </div>
+  </details>
+  <details class="acc"><summary><span class="idx">R-04</span> Adivina: ¿original o réplica? <span class="pill s1">Hook · Retención</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 15-20s</span>
+        <span class="tag2">👟 Nike Air Force 1 / New Balance 2002R</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Trending / suspenso</span>
+        <span class="tag2">TOFU · Sprint 1</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Dos zapatillas lado a lado sobre el mostrador. Texto: “¿Cuál es la ORIGINAL? 👀”<span class="dlg">🎙 “Una es original y la otra réplica. ¿Cuál es cuál?”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Presentador señala ambos pares. Texto: “A o B? Te doy 3 seg”</div><div class="dlg"><b>🎙</b> “Míralas bien: la A o la B. Te doy tres segundos.”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Zoom comparativo a las costuras de la A. Texto: “Fíjate en los detalles”</div><div class="dlg"><b>🎙</b> “Fíjate en las costuras, en el logo, en cómo cae el material.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Zoom a la suela y logo de la B. Texto: “¿Ya elegiste?”</div><div class="dlg"><b>🎙</b> “¿Ya tienes tu respuesta? No adelantes el video.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Revelación: levanta la original. Texto: “¡Era la A! ✅”</div><div class="dlg"><b>🎙</b> “La original era… la A.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Detalle de la diferencia clave. Texto: “La réplica se delata aquí”</div><div class="dlg"><b>🎙</b> “La réplica se delataba en el acabado del logo, ¿lo viste?”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Mira a cámara. Texto: “Con Kucho no adivinas”</div><div class="dlg"><b>🎙</b> “Con Kucho no tienes que adivinar: todas son originales.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre + CTA en pantalla.</div><div class="dlg"><b>🎙</b> “Comenta si acertaste y escríbenos por la tuya.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Comenta si acertaste 👇<br><b>Copy sugerido:</b> ¿Acertaste? 👀 Con Kucho no adivinas: 100% originales, siempre. Escríbenos.</div>
+    </div>
+  </details>
+  <details class="acc"><summary><span class="idx">R-05</span> Qué zapatilla usar según tu entrenamiento <span class="pill s1">Autoridad / Educativo</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 20-25s</span>
+        <span class="tag2">👟 Reebok Nanoflex TR 2, NFX Trainer</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Beat gym / motivacional</span>
+        <span class="tag2">TOFU · Sprint 1</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Cara a cámara con dos modelos en mano. Texto: “¿Entrenas con la equivocada? 🏋️”<span class="dlg">🎙 “Quizá estás entrenando con la zapatilla equivocada. Te explico.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Muestra la Nanoflex/NFX. Texto: “Training 🏋️”</div><div class="dlg"><b>🎙</b> “Si haces gym o funcional, necesitas una de training como esta.”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Detalle suela plana y agarre. Texto: “Base firme = mejor apoyo”</div><div class="dlg"><b>🎙</b> “Fíjate en la base: es plana y firme, te da estabilidad al levantar peso.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Muestra la running. Texto: “Running 🏃”</div><div class="dlg"><b>🎙</b> “Pero si lo tuyo es correr, la cosa cambia.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Detalle de la mediasuela. Texto: “Amortigua el impacto”</div><div class="dlg"><b>🎙</b> “Para correr necesitas amortiguación que absorba el impacto en cada pisada.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Gesto serio a cámara. Texto: “Usar la incorrecta te lesiona”</div><div class="dlg"><b>🎙</b> “Usar la incorrecta no solo rinde menos: te puede lesionar.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag mix">MIX</span></div><div><div class="acc-txt">Ambas en tienda con precio. Texto: “Las dos originales y en cuotas”</div><div class="dlg"><b>🎙</b> “Las dos son 100% originales y las tienes en cuotas.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre. Texto: “Te asesoramos gratis 👟”</div><div class="dlg"><b>🎙</b> “¿No sabes cuál va contigo? Escríbenos y te asesoramos gratis.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Escríbenos y te asesoramos 👟<br><b>Copy sugerido:</b> No entrenes con la equivocada 🚫 Te ayudamos a elegir según tu deporte. 100% original.</div>
+    </div>
+  </details>
+  <div class="sec-t">🟣 MOFU · Consideración & Confianza (Sprint 2)</div>
+  <details class="acc"><summary><span class="idx">R-06</span> Running vs Urbana: ¿cuál necesitas? <span class="pill s2">AIDA / Comparativa</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 20-25s</span>
+        <span class="tag2">👟 Reebok Nanoflex TR 2 vs New Balance 327</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Beat medio</span>
+        <span class="tag2">MOFU · Sprint 2</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Las dos zapatillas frente a frente sobre el mostrador. Texto: “No compres la equivocada”<span class="dlg">🎙 “Antes de comprar, mira esto: running o urbana.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Presentador con una en cada mano. Texto: “¿Entrenar o para el día?”</div><div class="dlg"><b>🎙</b> “Depende de una pregunta: ¿la quieres para entrenar o para el día a día?”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Muestra la running. Texto: “Running → amortiguación + agarre”</div><div class="dlg"><b>🎙</b> “Si vas a entrenar, la running te da amortiguación y agarre.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Muestra la urbana 327. Texto: “Urbana → estilo + comodidad”</div><div class="dlg"><b>🎙</b> “Si es para tu día, la urbana te da estilo y comodidad sin dejar de resaltar.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Mira a cámara. Texto: “¿Y si quieres las dos?”</div><div class="dlg"><b>🎙</b> “¿Y si te gustan las dos? Tranquilo, hay solución.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Ambas con jean y con buzo. Texto: “Depende de tu rutina”</div><div class="dlg"><b>🎙</b> “Elige según tu rutina; o llévate una para cada momento.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag mix">MIX</span></div><div><div class="acc-txt">Precios lado a lado. Texto: “Las dos originales · en cuotas”</div><div class="dlg"><b>🎙</b> “Ambas son originales y las tienes en cuotas sin interés.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre. Texto: “Te decimos cuál 👟”</div><div class="dlg"><b>🎙</b> “Cuéntanos para qué la quieres y te decimos cuál es tu par ideal.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Link en bio o escríbenos 👟<br><b>Copy sugerido:</b> ¿Running o urbana? 🤔 Dinos para qué la usas y te decimos cuál es TU par ideal.</div>
+    </div>
+  </details>
+  <details class="acc"><summary><span class="idx">R-07</span> Unboxing real: así te llega tu pedido <span class="pill s2">Storytelling / Confianza</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 18-22s</span>
+        <span class="tag2">👟 Cualquiera + empaque Kucho</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Satisfying / ASMR suave</span>
+        <span class="tag2">MOFU · Sprint 2</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Manos abriendo el paquete recién llegado en la tienda. Texto: “Tu pedido Kucho 📦”<span class="dlg">🎙 “Así te llega tu pedido cuando compras en Kucho.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Paquete cerrado sobre el mostrador. Texto: “Recién llegado”</div><div class="dlg"><b>🎙</b> “Tu pedido llega protegido y bien embalado, listo para ti.”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Abrir con cuidado, mostrar protección. Texto: “Empaque cuidado”</div><div class="dlg"><b>🎙</b> “Lo abrimos con cuidado… fíjate en el detalle del empaque.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Sacar la caja original de la marca. Texto: “Caja 100% original”</div><div class="dlg"><b>🎙</b> “Adentro, la caja original de la marca. Nada de sorpresas.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Revelar la zapatilla. Texto: “Impecable ✅”</div><div class="dlg"><b>🎙</b> “Y aquí está: tu zapatilla, impecable y 100% original.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Vendedor(a) muestra la tarjeta de agradecimiento. Texto: “Con cariño para ti”</div><div class="dlg"><b>🎙</b> “Le sumamos una tarjeta, porque cada cliente importa.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Zapatilla lista para usar. Texto: “Lista para estrenar”</div><div class="dlg"><b>🎙</b> “Lista para que la estrenes hoy mismo.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre. Texto: “Envíos a todo el Perú 🚚”</div><div class="dlg"><b>🎙</b> “Pídela hoy: enviamos a todo el Perú.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Haz tu pedido 📦<br><b>Copy sugerido:</b> El unboxing que amas 😍 Compra segura, empaque cuidado y 100% original. ¿Te animas?</div>
+    </div>
+  </details>
+  <details class="acc"><summary><span class="idx">R-08</span> Cómo saber tu talla correcta <span class="pill s2">Dolor · Solución</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 18-22s</span>
+        <span class="tag2">👟 Varios (mostrador con tallas H y M)</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Beat claro</span>
+        <span class="tag2">MOFU · Sprint 2</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Cara a cámara con dos cajas. Texto: “¿Pides tu talla y no te queda? 😩”<span class="dlg">🎙 “¿Te pasó que pediste tu talla y no te quedó? Nunca más.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Presentador con las cajas. Texto: “El error #1 al comprar online”</div><div class="dlg"><b>🎙</b> “El error número uno al comprar online es equivocarse de talla.”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Tabla de tallas en pantalla. Texto: “Hombre 40–44 · Mujer 35.5–38.5”</div><div class="dlg"><b>🎙</b> “Nosotros manejamos de la cuarenta a la cuarenta y cuatro en hombre, y de la treinta y cinco y media a la treinta y ocho y media en mujer.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Mira a cámara. Texto: “Tip: mídelo de noche 📏”</div><div class="dlg"><b>🎙</b> “Tip de experto: mide tu pie en centímetros, de preferencia por la noche.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Demostración midiendo una plantilla. Texto: “De cm a talla exacta”</div><div class="dlg"><b>🎙</b> “Con esa medida en centímetros te decimos tu talla exacta.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Señala WhatsApp. Texto: “Te guiamos”</div><div class="dlg"><b>🎙</b> “Y si aún dudas, nosotros te guiamos paso a paso.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Cambio de talla / política. Texto: “Cambios según condiciones ✅”</div><div class="dlg"><b>🎙</b> “Además contamos con cambios, según nuestras condiciones.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre. Texto: “Escríbenos tu medida 📏”</div><div class="dlg"><b>🎙</b> “Escríbenos tu medida y te decimos tu talla ideal.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Escríbenos tu medida 📏<br><b>Copy sugerido:</b> Nunca más falles la talla 🙌 Te asesoramos para que te quede perfecta. Cambios disponibles.</div>
+    </div>
+  </details>
+  <details class="acc"><summary><span class="idx">R-09</span> 3 looks con una sola Air Force 1 <span class="pill s2">Deseo / AIDA</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 20-25s</span>
+        <span class="tag2">👟 Nike Air Force 1 &#x27;07</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Fashion / urbano</span>
+        <span class="tag2">MOFU · Sprint 2</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Zapatilla girando sobre el mostrador. Texto: “1 zapatilla, 3 looks 🔥”<span class="dlg">🎙 “Con una sola Air Force puedes armar tres looks distintos.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Muestra la Air Force. Texto: “La que combina con todo”</div><div class="dlg"><b>🎙</b> “La Air Force uno es la más versátil que existe, mira.”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Look 1 casual (jean + polo). Texto: “Look 1 · Diario”</div><div class="dlg"><b>🎙</b> “Look uno: un jean, un polo básico y listo, para el día a día.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Look 2 deportivo (buzo). Texto: “Look 2 · Deportivo”</div><div class="dlg"><b>🎙</b> “Look dos: con buzo, para un estilo deportivo y cómodo.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Look 3 para salir. Texto: “Look 3 · Para salir”</div><div class="dlg"><b>🎙</b> “Y look tres: más arreglado, perfecta para salir.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Mira a cámara. Texto: “Una compra, mil combinaciones”</div><div class="dlg"><b>🎙</b> “Una sola compra y mil combinaciones.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag mix">MIX</span></div><div><div class="acc-txt">Precio + cuotas en pantalla. Texto: “Original · en cuotas”</div><div class="dlg"><b>🎙</b> “Y es 100% original, con opción de cuotas sin interés.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre. Texto: “¿Cuál look prefieres? 👇”</div><div class="dlg"><b>🎙</b> “Dime en comentarios: ¿look uno, dos o tres?”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Link en bio 👟<br><b>Copy sugerido:</b> La Air Force combina con TODO 🔥 ¿Cuál look es tu favorito? 1, 2 o 3 👇</div>
+    </div>
+  </details>
+  <details class="acc"><summary><span class="idx">R-10</span> New Balance 327: por qué todos la quieren <span class="pill s2">Autoridad / Deseo</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 18-22s</span>
+        <span class="tag2">👟 New Balance 327</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Beat trendy</span>
+        <span class="tag2">MOFU · Sprint 2</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Primer plano de la 327 en repisa. Texto: “La que EXPLOTÓ en tendencia”<span class="dlg">🎙 “Esta zapatilla explotó en tendencia… y sigue vigente. Te cuento por qué.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Vendedor(a) la toma. Texto: “¿Por qué todos la quieren?”</div><div class="dlg"><b>🎙</b> “¿Por qué todo el mundo quiere la New Balance 327?”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Detalle de la ‘N’ y diseño retro. Texto: “Diseño retro atemporal”</div><div class="dlg"><b>🎙</b> “Primero, su diseño retro con la ‘N’ grande: un estilo que no pasa de moda.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Colores disponibles en tienda. Texto: “Varios colores originales”</div><div class="dlg"><b>🎙</b> “La tenemos en varios colores, todos 100% originales.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Mira a cámara. Texto: “Comodidad + estilo”</div><div class="dlg"><b>🎙</b> “Segundo: la comodidad de New Balance con estilo de sobra.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Puesta con outfit urbano. Texto: “Va con todo tu clóset”</div><div class="dlg"><b>🎙</b> “Combina con jeans, con buzos, con lo que tengas.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag mix">MIX</span></div><div><div class="acc-txt">Precio con descuento. Texto: “Con descuento + cuotas”</div><div class="dlg"><b>🎙</b> “Y ahora está con descuento y en cuotas.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre. Texto: “Escríbenos por tu color 👟”</div><div class="dlg"><b>🎙</b> “¿Cuál color va contigo? Escríbenos antes que se agote.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Escríbenos por tu color 👟<br><b>Copy sugerido:</b> La 327 no pasa de moda 🔥 100% original, varios colores. ¿Cuál te llevas?</div>
+    </div>
+  </details>
+  <details class="acc"><summary><span class="idx">R-11</span> Reebok Club C: la clásica que combina con todo <span class="pill s2">AIDA</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 15-20s</span>
+        <span class="tag2">👟 Reebok Club C</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Beat limpio / minimal</span>
+        <span class="tag2">MOFU · Sprint 2</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Zapatilla blanca en mano. Texto: “Si tuvieras que elegir UNA blanca…”<span class="dlg">🎙 “Si solo pudieras tener una zapatilla blanca, sería esta.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Muestra la Club C. Texto: “La clásica de Reebok”</div><div class="dlg"><b>🎙</b> “La Reebok Club C es la clásica atemporal que todos deberían tener.”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Detalle de cuero y logo. Texto: “Estilo limpio y original”</div><div class="dlg"><b>🎙</b> “Cuero limpio, diseño minimalista y 100% original.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Combinada casual y arreglada. Texto: “Del gym a la calle”</div><div class="dlg"><b>🎙</b> “Te sirve del gym a la calle, con cualquier outfit.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Mira a cámara. Texto: “Hombre y mujer”</div><div class="dlg"><b>🎙</b> “La tenemos para hombre y para mujer.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Colores/opciones en tienda. Texto: “Varias opciones”</div><div class="dlg"><b>🎙</b> “Y en distintas opciones para que elijas la tuya.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag mix">MIX</span></div><div><div class="acc-txt">Precio + cuotas. Texto: “Original · en cuotas”</div><div class="dlg"><b>🎙</b> “Original, con garantía y en cuotas sin interés.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre. Texto: “Pídela hoy 👟”</div><div class="dlg"><b>🎙</b> “La básica que te falta. Escríbenos y pídela hoy.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Pídela hoy 👟<br><b>Copy sugerido:</b> La blanca que todos deberían tener 🤍 Reebok Club C original, combina con todo.</div>
+    </div>
+  </details>
+  <details class="acc"><summary><span class="idx">R-12</span> Caja de preguntas: te asesoro tu zapatilla <span class="pill s2">Autoridad / Confianza</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 20-30s</span>
+        <span class="tag2">👟 Varios modelos de la tienda</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Ligero / cercano</span>
+        <span class="tag2">MOFU · Sprint 2</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Cara a cámara con sticker de preguntas. Texto: “Respondo lo que más me preguntan 👇”<span class="dlg">🎙 “Estas son las preguntas que me hacen todos los días. Hoy las respondo.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Toma una running. Texto: “Pregunta 1”</div><div class="dlg"><b>🎙</b> “Primera: ¿cuál dura más para entrenar?”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Muestra la recomendación. Texto: “Por su amortiguación”</div><div class="dlg"><b>🎙</b> “Esta, por su amortiguación y materiales; aguanta el uso intenso.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Mira a cámara. Texto: “Pregunta 2”</div><div class="dlg"><b>🎙</b> “Segunda: ¿tienen tallas grandes?”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Muestra rango de tallas en caja. Texto: “Sí, hasta la 44”</div><div class="dlg"><b>🎙</b> “Sí, llegamos hasta la talla cuarenta y cuatro en hombre.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Mira a cámara. Texto: “Pregunta 3”</div><div class="dlg"><b>🎙</b> “Tercera: ¿hacen envíos a provincia?”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Empaque + agencia. Texto: “A todo el Perú 🚚”</div><div class="dlg"><b>🎙</b> “A todo el Perú, con agencias y seguimiento de tu pedido.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre. Texto: “¿Tu duda? Escríbenos 👟”</div><div class="dlg"><b>🎙</b> “¿Tienes otra duda? Déjala en comentarios o escríbenos.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Pregúntanos lo que quieras 👟<br><b>Copy sugerido:</b> Tu asesor de zapatillas 👟 Pregunta lo que necesites y encontramos TU par ideal.</div>
+    </div>
+  </details>
+  <div class="sec-t">🟠 BOFU · Conversión & Cierre (Sprint 3)</div>
+  <details class="acc"><summary><span class="idx">R-13</span> El running negro que SIEMPRE se agota <span class="pill s3">Dolor · Solución · Acción</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 15-18s</span>
+        <span class="tag2">👟 Running negro (producto estrella)</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Energético</span>
+        <span class="tag2">BOFU · Sprint 3</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Zapatilla girando en primer plano. Texto: “Se agota SIEMPRE ⏳”<span class="dlg">🎙 “Esta se agota siempre… y hoy quedan las últimas.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Vendedor(a) muestra el par estrella. Texto: “La más pedida”</div><div class="dlg"><b>🎙</b> “Esta running negra es la que más nos piden.”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Beneficios rápidos. Texto: “Cómoda · original · combina con todo”</div><div class="dlg"><b>🎙</b> “Cómoda, 100% original y combina con absolutamente todo.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Repisa mostrando pocas unidades. Texto: “Últimas tallas ⏳”</div><div class="dlg"><b>🎙</b> “Pero mira: nos quedan pocas tallas disponibles.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Gesto a cámara. Texto: “Cuando se acaba, toca esperar”</div><div class="dlg"><b>🎙</b> “Y cuando se acaba, toca esperar la reposición.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag mix">MIX</span></div><div><div class="acc-txt">Precio con descuento + envío. Texto: “Hoy con descuento + envío gratis +S/300”</div><div class="dlg"><b>🎙</b> “Hoy está con descuento y con envío gratis desde trescientos soles.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Mira a cámara. Texto: “No te quedes sin la tuya”</div><div class="dlg"><b>🎙</b> “No te quedes sin la tuya.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre + CTA. Texto: “Apártala por WhatsApp ⏳”</div><div class="dlg"><b>🎙</b> “Apártala ahora por WhatsApp.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Apártala por WhatsApp ⏳<br><b>Copy sugerido:</b> Vuela del stock 🔥 Running negra 100% original, en cuotas. Escríbenos antes que se agote.</div>
+    </div>
+  </details>
+  <details class="acc"><summary><span class="idx">R-14</span> Oferta relámpago: solo por hoy <span class="pill s3">Urgencia / Acción</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 12-15s</span>
+        <span class="tag2">👟 Modelo en oferta (elige el del día)</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Beat con tensión / countdown</span>
+        <span class="tag2">BOFU · Sprint 3</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Countdown en pantalla sobre la zapatilla. Texto: “OFERTA solo por HOY ⏳”<span class="dlg">🎙 “Oferta relámpago: solo por hoy, corre.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Presentador señala el modelo. Texto: “Precio especial 24h”</div><div class="dlg"><b>🎙</b> “Este modelo tiene precio especial solo por veinticuatro horas.”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Precio tachado → precio nuevo. Texto: “Antes S/XXX → Hoy S/XXX”</div><div class="dlg"><b>🎙</b> “Antes costaba tanto; hoy te lo llevas a este precio.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Beneficios clave. Texto: “Original · envío gratis +S/300”</div><div class="dlg"><b>🎙</b> “100% original y con envío gratis desde trescientos soles.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Mira a cámara. Texto: “Mañana vuelve el precio normal”</div><div class="dlg"><b>🎙</b> “Cuando termine el día, vuelve a su precio normal.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Stock limitado en repisa. Texto: “Pocas unidades”</div><div class="dlg"><b>🎙</b> “Y ojo: quedan pocas unidades.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre. Texto: “Escríbenos YA ⏳”</div><div class="dlg"><b>🎙</b> “Escríbenos ya, antes que se acabe.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Escríbenos YA ⏳<br><b>Copy sugerido:</b> ⏳ Solo por hoy: [modelo] con descuento + envío gratis desde S/300. Corre antes que se agote 👟</div>
+    </div>
+  </details>
+  <details class="acc"><summary><span class="idx">R-15</span> Testimonio real: cliente estrenando <span class="pill s3">Prueba social / Acción</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 15-20s</span>
+        <span class="tag2">👟 El modelo comprado por el cliente</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Natural / feel-good</span>
+        <span class="tag2">BOFU · Sprint 3</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Cliente en la tienda con la bolsa Kucho. Texto: “Cliente feliz 🙌”<span class="dlg">🎙 “Mira cómo le quedaron a nuestro cliente.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cliente muestra sus zapatillas nuevas puestas. Texto: “Recién estrenadas”</div><div class="dlg"><b>🎙</b> “Cliente: “Me acabo de comprar estas y me encantaron.””</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cliente habla a cámara. Texto: “Cómodas y originales”</div><div class="dlg"><b>🎙</b> “Cliente: “Son súper cómodas y lo mejor, 100% originales.””</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Detalle del par puesto caminando. Texto: “Le quedaron perfectas”</div><div class="dlg"><b>🎙</b> “Le quedaron perfectas, justo su talla.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cliente sigue. Texto: “La atención, lo mejor”</div><div class="dlg"><b>🎙</b> “Cliente: “Y la atención fue lo mejor, me ayudaron a elegir.””</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Vendedor(a) entregando la bolsa. Texto: “Así atendemos en Kucho”</div><div class="dlg"><b>🎙</b> “Así atendemos a cada cliente en Kucho.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Vendedor(a) a cámara. Texto: “Gracias por confiar 🖤”</div><div class="dlg"><b>🎙</b> “Gracias por confiar en nosotros.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre. Texto: “Tú puedes ser el siguiente 👟”</div><div class="dlg"><b>🎙</b> “Tú puedes ser el siguiente: escríbenos.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Ven por las tuyas 👟<br><b>Copy sugerido:</b> Clientes felices = nuestra mejor publicidad 🙌 Gracias por la confianza. ¿Quieres las tuyas?</div>
+    </div>
+  </details>
+  <details class="acc"><summary><span class="idx">R-16</span> Envío gratis + 3 cuotas: da el paso <span class="pill s3">AIDA / Acción</span><span class="arw">▸</span></summary>
+    <div class="body">
+      <div class="gmeta">
+        <span class="tag2">⏱ 15-20s</span>
+        <span class="tag2">👟 Producto estrella / general</span>
+        <span class="tag2">📍 En tienda</span>
+        <span class="tag2">🎵 Beat motivacional</span>
+        <span class="tag2">BOFU · Sprint 3</span>
+      </div>
+      <div class="ghook"><b>HOOK (0-2s):</b> Cara a cámara con la zapatilla. Texto: “¿Te frenaba el precio? 👀”<span class="dlg">🎙 “Si te frenaba el precio, esto te va a interesar.”</span></div>
+      <div class="gsc"><div class="sn">1</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Presentador con la zapatilla. Texto: “Comprar original es fácil 👟”</div><div class="dlg"><b>🎙</b> “En Kucho comprar original es más fácil de lo que crees.”</div></div></div>
+      <div class="gsc"><div class="sn">2</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Ícono de envío. Texto: “🚚 Envío gratis desde S/300”</div><div class="dlg"><b>🎙</b> “Uno: envío gratis en compras desde trescientos soles.”</div></div></div>
+      <div class="gsc"><div class="sn">3</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Ícono de cuotas. Texto: “💳 Hasta 3 cuotas sin interés”</div><div class="dlg"><b>🎙</b> “Dos: hasta tres cuotas sin interés.”</div></div></div>
+      <div class="gsc"><div class="sn">4</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Mira a cámara. Texto: “Original y con garantía”</div><div class="dlg"><b>🎙</b> “Y todo con producto original y garantía.”</div></div></div>
+      <div class="gsc"><div class="sn">5</div><div><span class="vtag vo">VOZ OFF</span></div><div><div class="acc-txt">Métodos de pago (Yape, Plin, tarjeta). Texto: “Paga como quieras”</div><div class="dlg"><b>🎙</b> “Paga con Yape, Plin, tarjeta o transferencia; como te quede mejor.”</div></div></div>
+      <div class="gsc"><div class="sn">6</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Mira a cámara. Texto: “Sin excusas”</div><div class="dlg"><b>🎙</b> “Ya no hay excusa para no estrenar.”</div></div></div>
+      <div class="gsc"><div class="sn">7</div><div><span class="vtag on">ON CAM</span></div><div><div class="acc-txt">Cierre. Texto: “Web o WhatsApp 👟”</div><div class="dlg"><b>🎙</b> “Da el paso hoy: compra en la web o escríbenos.”</div></div></div>
+      <div class="gcta"><b>CTA:</b> Compra en la web o escríbenos 👟<br><b>Copy sugerido:</b> Estrena hoy y paga a tu ritmo 💳 Envío gratis desde S/300 · 3 cuotas sin interés · 100% original.</div>
+    </div>
+  </details>
+  <div class="note" style="margin-top:16px"><b>Cómo grabar los 16 en poco tiempo:</b> agrúpalos por producto y escenario. En 2 sesiones de grabación en bloque graba primero todos los planos ON CAM (la persona diciendo su diálogo frente a cámara) y luego los planos de detalle para la voz en off. Lee el diálogo 🎙 tal cual o adáptalo a tu forma de hablar; lo importante es soltar el <b>hook</b> en los primeros 2 segundos y mantener el ritmo para la retención.</div>
+</section>
+
+<!-- ============ OPTIMIZAR PROCESOS ============ -->
+<section class="view" id="procesos">
+  <div class="h-lead">Optimizar procesos &amp; acortar tiempos</div>
+  <p class="h-sub">El sprint solo funciona si se produce rápido y sin fricción. Aquí está el sistema para hacer más contenido en menos tiempo y que las aprobaciones no frenen nada.</p>
+
+  <div class="sec-t">1 · Producción en bloque (batching)</div>
+  <div class="split">
+    <div class="card lg"><h3>Una sesión = casi 2 semanas de contenido</h3>
+      <p>En cada una de las visitas mensuales (contrato: 4), se graba TODO de una vez en vez de pieza por pieza. Un guion pre-armado + varios modelos listos = máxima eficiencia.</p>
+      <ul class="clean" style="margin-top:8px">
+        <li>Pre-producción: guiones y shot-list definidos ANTES de grabar.</li>
+        <li>Rodaje: 6 reels + fotos para 4 posts + clips para 10 historias en una sesión.</li>
+        <li>Post: edición por lotes con las mismas plantillas y estilo.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Rinde así</h3>
+      <div class="mini">1 sesión de grabación</div><div class="prog"><i style="width:100%"></i></div>
+      <div class="mini" style="margin-top:8px">≈ 6 reels</div><div class="prog"><i style="width:80%"></i></div>
+      <div class="mini" style="margin-top:8px">≈ 4 posts</div><div class="prog"><i style="width:55%"></i></div>
+      <div class="mini" style="margin-top:8px">≈ 10 historias</div><div class="prog"><i style="width:95%"></i></div>
+      <p class="muted" style="margin-top:10px">2 sesiones al mes cubren toda la producción del contrato.</p>
+    </div>
+  </div>
+
+  <div class="sec-t">2 · Flujo de trabajo sin cuellos de botella</div>
+  <div class="flow">
+    <span class="node">Grilla aprobada (quincenal)</span><span class="arr">→</span>
+    <span class="node">Grabación en bloque</span><span class="arr">→</span>
+    <span class="node">Edición con plantillas</span><span class="arr">→</span>
+    <span class="node">Aprobación ≤24h</span><span class="arr">→</span>
+    <span class="node">Programación</span><span class="arr">→</span>
+    <span class="node">Publicación + medición</span>
+  </div>
+  <div class="note" style="margin-top:8px"><b>Regla anti-fricción:</b> la grilla del bloque se aprueba de una sola vez cada 15 días (no pieza por pieza). Guilmar y Marcia aprueban en ≤24h (según brief). Lo que no se aprueba a tiempo, se publica según lo planificado para no frenar el ritmo.</div>
+
+  <div class="sec-t">3 · Plantillas &amp; sistemas (crear una vez, reutilizar siempre)</div>
+  <div class="grid g3">
+    <div class="card"><h3>Plantillas de diseño</h3><p>Sets reutilizables para carruseles, posts de precio y portadas de reel con la paleta lima/negro. Cambiar solo foto y texto.</p></div>
+    <div class="card"><h3>Biblioteca de ganchos</h3><p>Lista de 15-20 ganchos que funcionan ("no compres la equivocada", "así detectas…") para no empezar de cero cada vez.</p></div>
+    <div class="card"><h3>Respuestas rápidas WhatsApp</h3><p>Mensajes guardados para talla, envío, cuotas, garantía y cierre. Atención más veloz y consistente.</p></div>
+    <div class="card"><h3>Catálogo de WhatsApp Business</h3><p>Productos ordenados por categoría con precio y link. Se comparte en 1 clic al responder.</p></div>
+    <div class="card"><h3>Grilla en Google Sheets</h3><p>Un solo lugar para planificar, aprobar y seguir el estado de cada pieza (adjunto).</p></div>
+    <div class="card"><h3>Programador de publicaciones</h3><p>Meta Business Suite Planner (gratis) para dejar reels/posts programados y liberar tiempo diario.</p></div>
+  </div>
+
+  <div class="sec-t">4 · Automatizaciones que ahorran horas</div>
+  <table class="tbl">
+    <tr><th>Proceso</th><th>Antes (manual)</th><th>Optimizado</th><th>Tiempo ahorrado</th></tr>
+    <tr><td>Publicar</td><td>Subir manual cada día</td><td>Programado por lote en Meta Planner</td><td>~4 h/semana</td></tr>
+    <tr><td>Responder consultas</td><td>Escribir todo desde cero</td><td>Respuestas rápidas + catálogo WA</td><td>~3 h/semana</td></tr>
+    <tr><td>Carrito abandonado</td><td>No se recupera</td><td>Email automático de Shopify</td><td>Ventas extra</td></tr>
+    <tr><td>Reactivación</td><td>Nada sistemático</td><td>Broadcast programado quincenal</td><td>Recompra +</td></tr>
+    <tr><td>Reportes</td><td>Revisar app por app</td><td>Tablero KPIs quincenal (adjunto)</td><td>~2 h/quincena</td></tr>
+  </table>
+  <div class="note" style="margin-top:14px"><b>Meta de eficiencia del sprint:</b> pasar de "publicar cuando se puede" a un sistema donde 2 días de producción + 1 tablero cubren todo el mes, dejando a Guilmar, Marcia y Valia enfocados en vender y atender.</div>
+</section>
+<!-- ============ SEO ============ -->
+<section class="view" id="seo">
+  <div class="h-lead">SEO &amp; alcance orgánico</div>
+  <p class="h-sub">Capturar la demanda que ya existe en Perú buscando "zapatillas originales" y modelos concretos. En 45 días sembramos las bases; el fruto crece y se refuerza con la pauta.</p>
+
+  <div class="sec-t">Prioridades SEO del sprint (rápidas y de alto retorno)</div>
+  <div class="grid g3">
+    <div class="card"><span class="pill s1">S1</span><h3 style="margin-top:7px">Google Business</h3><p>Ficha de la tienda física (C.C. Kiwi, Chorrillos) para captar "zapatillas originales cerca de mí" + reseñas locales. Rápido y gratis.</p></div>
+    <div class="card"><span class="pill s2">S2</span><h3 style="margin-top:7px">Fichas de producto top</h3><p>Optimizar los 10-15 modelos más buscados: título "Nike Air Force 1 Original – Perú", descripción única, alt en fotos.</p></div>
+    <div class="card"><span class="pill s3">S3</span><h3 style="margin-top:7px">2 guías que rankean</h3><p>"Mejores running originales &lt;S/300 en Perú" y "Air Force 1 vs New Balance 327". Enlazan a productos reales.</p></div>
+  </div>
+
+  <div class="sec-t">Palabras clave a atacar (alta intención de compra)</div>
+  <div class="chip-row">
+    <span class="tag2">zapatillas originales perú</span><span class="tag2">nike air force originales lima</span><span class="tag2">new balance 327 perú</span><span class="tag2">zapatillas running negras originales</span><span class="tag2">reebok club c perú</span><span class="tag2">zapatillas originales en cuotas</span><span class="tag2">zapatillas mujer originales lima</span><span class="tag2">zapatillas originales chorrillos</span>
+  </div>
+
+  <div class="sec-t">SEO social (que el buscador interno de TikTok/IG te encuentre)</div>
+  <ul class="clean">
+    <li><b>Texto hablado + en pantalla</b> con la keyword ("zapatilla original running negra") en cada reel.</li>
+    <li><b>Perfil optimizado:</b> bio con "Zapatillas 100% originales · Envíos a todo el Perú · Cuotas sin interés" + link.</li>
+    <li><b>Nombres de archivo y hashtags</b> específicos por modelo y marca, no genéricos.</li>
+  </ul>
+  <div class="note" style="margin-top:12px"><b>Realista:</b> el SEO web da fruto en 2-3 meses; en el sprint dejamos todo sembrado (Google Business + fichas + 2 guías) para que empiece a traer tráfico apenas termine y se sume a la pauta.</div>
+</section>
+
+<!-- ============ RETENCIÓN ============ -->
+<section class="view" id="retencion">
+  <div class="h-lead">Retención · Email · WhatsApp · CRM</div>
+  <p class="h-sub">El 60% de tus clientes ya vuelve. Sistematizarlo es la venta más barata: cero pauta y sube el valor de cada cliente. Es la palanca de resultado más rápido del sprint.</p>
+
+  <div class="grid g3">
+    <div class="kpi"><div class="lab">Recompra actual</div><div class="num">60<small>%</small></div><div class="foot">Hoy espontánea → la hacemos sistemática</div></div>
+    <div class="kpi"><div class="lab">A construir</div><div class="num">CRM</div><div class="foot">De manual a hoja organizada</div></div>
+    <div class="kpi"><div class="lab">Aporte potencial</div><div class="num">+5–10 <small>pares/mes</small></div><div class="foot">Solo con reactivación, sin pauta</div></div>
+  </div>
+
+  <div class="sec-t">Flujo de retención (montar en Sprint 1, correr todo el sprint)</div>
+  <div class="flow">
+    <span class="node">Capturar datos en cada venta</span><span class="arr">→</span>
+    <span class="node">Post-venta 48h (pedir reseña/foto)</span><span class="arr">→</span>
+    <span class="node">Reactivación 30-45d</span><span class="arr">→</span>
+    <span class="node">Broadcast VIP</span><span class="arr">→</span>
+    <span class="node">Referidos</span>
+  </div>
+
+  <div class="sec-t">Canales</div>
+  <div class="grid g2">
+    <div class="card"><h3>WhatsApp (canal #1 hoy)</h3><ul class="clean">
+      <li>Catálogo de WhatsApp Business por categoría con precios.</li>
+      <li>Etiquetas por estado: consulta · pagó · enviado · recompra.</li>
+      <li>Broadcast segmentado (no spam) 1-2 veces/semana.</li>
+      <li>Respuestas rápidas para responder en segundos.</li>
+    </ul></div>
+    <div class="card"><h3>Email (Shopify + Mailchimp gratis)</h3><ul class="clean">
+      <li>Bienvenida con garantía de originalidad + 1er beneficio.</li>
+      <li>Carrito abandonado automático (recupera ventas web).</li>
+      <li>Novedades quincenales con guía + nuevos modelos.</li>
+    </ul></div>
+  </div>
+  <div class="note" style="margin-top:12px"><b>Growth extra:</b> subir el ticket (hoy S/235) con "2° par con descuento" o "medias/accesorio + zapatilla". Pequeño empujón, gran efecto en ingresos por pedido.</div>
+</section>
+
+<!-- ============ META ADS ============ -->
+<section class="view" id="ads">
+  <div class="h-lead">Meta Ads · S/ 800 / mes</div>
+  <p class="h-sub">El pasado trajo curiosos, no compradores. La solución: separar campañas por objetivo del embudo, calificar la intención y optimizar por calidad de lead. Escalar solo lo que da ROAS.</p>
+
+  <div class="sec-t">Reparto del presupuesto (S/800)</div>
+  <div class="grid g3">
+    <div class="card" style="border-top:3px solid var(--s1)"><span class="pill s1">TOFU · 30%</span><h3 style="margin-top:8px">S/ 240 — Alcance / Video</h3><p>Reels educativos a público frío afín (deporte, sneakers, Lima Sur). Construye audiencias para retargetear.</p></div>
+    <div class="card" style="border-top:3px solid var(--s2)"><span class="pill s2">MOFU · 30%</span><h3 style="margin-top:8px">S/ 240 — Mensajes (WhatsApp)</h3><p>Comparativas y guías a quienes interactuaron, con <b>preguntas de filtro</b> que califican la intención de compra.</p></div>
+    <div class="card" style="border-top:3px solid var(--s3)"><span class="pill s3">BOFU · 40%</span><h3 style="margin-top:8px">S/ 320 — Conversión / Retargeting</h3><p>Ofertas y catálogo a quienes vieron producto, visitaron la web o escribieron. Aquí está el ROAS.</p></div>
+  </div>
+
+  <div class="sec-t">Ritmo del sprint (cómo se enciende cada campaña)</div>
+  <table class="tbl">
+    <tr><th>Sprint</th><th>Campaña</th><th>Objetivo</th><th>Público</th><th>KPI</th></tr>
+    <tr><td><span class="pill s1">S1</span></td><td>Alcance</td><td>Reproducción video</td><td>Frío afín</td><td>CPM · % reproducción</td></tr>
+    <tr><td><span class="pill s2">S2</span></td><td>Mensajes</td><td>WhatsApp</td><td>Tibio (interacción/3s+)</td><td>Costo/consulta calificada</td></tr>
+    <tr><td><span class="pill s2">S2</span></td><td>Retargeting</td><td>Ventas</td><td>Vio producto / web</td><td>ROAS</td></tr>
+    <tr><td><span class="pill s3">S3</span></td><td>Conversión / Catálogo</td><td>Ventas</td><td>Caliente + carrito</td><td>ROAS · CPA</td></tr>
+  </table>
+
+  <div class="sec-t">Requisitos técnicos (Sprint 1, antes de escalar)</div>
+  <ul class="clean">
+    <li><b>Pixel + API de Conversiones (CAPI)</b> en Shopify (ViewContent, AddToCart, Purchase).</li>
+    <li><b>Catálogo</b> conectado para anuncios dinámicos.</li>
+    <li><b>Exclusiones</b>: no mostrar captación a compradores recientes; filtrar por intención en el mensaje.</li>
+  </ul>
+  <div class="note" style="margin-top:12px"><b>Meta de la pauta:</b> no "más consultas", sino <b>consultas que compran</b>. Con S/800 bien repartidos + retargeting, la pauta sostiene el salto en ventas. El brief confirma disposición a escalar la inversión cuando el ROAS acompañe.</div>
+</section>
+<!-- ============ COMPETENCIA ============ -->
+<section class="view" id="competencia">
+  <div class="h-lead">Competencia · qué funciona y dónde está el hueco</div>
+  <p class="h-sub">Estudiar qué hacen bien los que ya ganan, adaptarlo (no copiarlo) y meternos en el espacio que nadie ocupa: cercanía + asesoría + 100% original.</p>
+
+  <div class="sec-t">Mapa competitivo</div>
+  <table class="tbl">
+    <tr><th>Competidor</th><th>Tipo</th><th>Qué hace bien</th><th>Dónde flaquea (tu oportunidad)</th></tr>
+    <tr><td><b>Marathon</b></td><td>Directo nacional</td><td>Presencia nacional, marcas, estructura</td><td>Atención masiva, poco personalizada</td></tr>
+    <tr><td><b>Triathlon</b></td><td>Directo nacional</td><td>Reconocimiento, tiendas, deporte</td><td>Trato impersonal, no asesora 1 a 1</td></tr>
+    <tr><td><b>Platanitos</b></td><td>Directo</td><td>Catálogo amplio, web fuerte</td><td>Menos foco en original premium/deporte</td></tr>
+    <tr><td><b>Ripley / Falabella / Oechsle</b></td><td>Indirecto (retail)</td><td>Variedad, financiamiento, confianza</td><td>Cero asesoría, experiencia fría</td></tr>
+    <tr><td><b>Yolu</b></td><td>Referente (redes)</td><td>Crecimiento y posicionamiento social</td><td>Modelo a estudiar y adaptar en contenido</td></tr>
+  </table>
+
+  <div class="sec-t">Qué copiar (adaptar) y qué evitar</div>
+  <div class="grid g2">
+    <div class="card"><h3 style="color:var(--ok)">Adoptar</h3><ul class="clean">
+      <li>Ritmo y estética de contenido de Yolu (constancia, formatos que enganchan).</li>
+      <li>Comunicar cuotas/financiamiento al frente (como el retail).</li>
+      <li>Campañas por fecha que todos aprovechan (Fiestas Patrias, Cyber).</li>
+      <li>Fichas de producto claras con beneficios.</li>
+    </ul></div>
+    <div class="card"><h3 style="color:var(--bad)">Evitar</h3><ul class="clean">
+      <li>Guerra de precios: Kucho no compite por ser el más barato.</li>
+      <li>Atención fría/masiva: tu diferencial es lo contrario.</li>
+      <li>Prometer de más o dudar de autenticidad (rompe tu esencia).</li>
+      <li>Clonar creativos idénticos: inspírate, no copies.</li>
+    </ul></div>
+  </div>
+
+  <div class="sec-t">Posicionamiento en una frase</div>
+  <div class="note"><b>"La tienda que te asesora para encontrar TU zapatilla original ideal, con la cercanía de un pata y la garantía de una marca seria."</b> Ni el frío del retail, ni la incertidumbre de la réplica. Ese es el espacio que Kucho puede ganar.</div>
+</section>
+
+<!-- ============ PRODUCTOS ============ -->
+<section class="view" id="productos">
+  <div class="h-lead">Hipervínculos de productos</div>
+  <p class="h-sub">Catálogo real de kuchooriginals.com para usar como referencia en contenido, historias con link y campañas. Copia el enlace de cada modelo con un clic o agrega los tuyos (se guardan en este dispositivo).</p>
+
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <input class="inp" id="q" placeholder="Buscar por modelo, marca o categoría…" style="flex:1;min-width:220px">
+      <select class="inp" id="fmarca" style="width:auto"><option value="">Todas las marcas</option></select>
+      <select class="inp" id="fcat" style="width:auto"><option value="">Todas las categorías</option></select>
+      <button class="btn sm" onclick="copyAll()">Copiar todos</button>
+    </div>
+  </div>
+
+  <div class="sec-t">Agregar producto manual</div>
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:grid;grid-template-columns:1.4fr .8fr .8fr 2fr auto;gap:10px;align-items:center">
+      <input class="inp" id="an" placeholder="Nombre del modelo">
+      <input class="inp" id="am" placeholder="Marca">
+      <input class="inp" id="ac" placeholder="Categoría">
+      <input class="inp" id="ah" placeholder="https://kuchooriginals.com/products/…">
+      <button class="btn" onclick="addProd()">+ Añadir</button>
+    </div>
+    <p class="muted" style="margin-top:8px">Se guardan localmente en tu navegador (no se pierden al recargar).</p>
+  </div>
+
+  <div class="sec-t"><span id="cnt">Catálogo</span></div>
+  <div id="plist" class="grid g3"></div>
+</section>
+
+<!-- ============ KPIs ============ -->
+<section class="view" id="kpis">
+  <div class="h-lead">Tablero de KPIs del sprint</div>
+  <p class="h-sub">Lo que se mide, se mejora. Revisión cada 15 días (fin de cada sprint) para decidir con datos qué escalar y qué ajustar. La grilla y el tablero editable van en el Google Sheet adjunto.</p>
+
+  <div class="sec-t">Metas por sprint</div>
+  <table class="tbl">
+    <tr><th>Indicador</th><th>Base hoy</th><th>Fin Sprint 1</th><th>Fin Sprint 2</th><th>Fin Sprint 3 (45d)</th></tr>
+    <tr><td><b>Pares vendidos/mes</b></td><td>30</td><td>33</td><td>38</td><td>42+</td></tr>
+    <tr><td><b>Consultas calificadas</b></td><td>—</td><td>línea base</td><td>+30%</td><td>+60%</td></tr>
+    <tr><td><b>Alcance orgánico</b></td><td>—</td><td>+40%</td><td>+80%</td><td>+120%</td></tr>
+    <tr><td><b>Ventas web (pares)</b></td><td>~1</td><td>3</td><td>6</td><td>10</td></tr>
+    <tr><td><b>ROAS Meta Ads</b></td><td>—</td><td>aprendizaje</td><td>2–2.5x</td><td>≥3x</td></tr>
+    <tr><td><b>Recompra provocada</b></td><td>60% espont.</td><td>1er broadcast</td><td>+5 pares</td><td>+8–10 pares</td></tr>
+    <tr><td><b>Reels publicados</b></td><td>irregular</td><td>6</td><td>12</td><td>18</td></tr>
+  </table>
+
+  <div class="sec-t">Métrica North Star + métricas de apoyo</div>
+  <div class="grid g4">
+    <div class="kpi"><div class="lab">★ North Star</div><div class="num" style="font-size:20px">Consultas que compran</div><div class="foot">Leads calificados que cierran</div></div>
+    <div class="kpi"><div class="lab">Alcance</div><div class="num">Reach</div><div class="foot">+ guardados/compartidos</div></div>
+    <div class="kpi"><div class="lab">Eficiencia pauta</div><div class="num">CPA</div><div class="foot">Costo por consulta/venta</div></div>
+    <div class="kpi"><div class="lab">Rentabilidad</div><div class="num">ROAS</div><div class="foot">Retorno de la inversión</div></div>
+  </div>
+
+  <div class="sec-t">Ritual de medición</div>
+  <ul class="clean">
+    <li><b>Diario (5 min):</b> revisar consultas y responder rápido; anotar qué reel despega.</li>
+    <li><b>Semanal:</b> resultado del experimento de la semana → escalar o matar.</li>
+    <li><b>Cada 15 días (fin de sprint):</b> reunión de revisión con este tablero + ajustar la grilla del siguiente bloque.</li>
+  </ul>
+  <div class="note" style="margin-top:12px"><b>Recuerda:</b> sin Pixel/CAPI/GA4 (Sprint 1) estas métricas no existen. Por eso el rastreo es el primer entregable del sprint.</div>
+</section>
+
+</div><!-- /main -->
+</div><!-- /wrap -->
+
+<script>
+const titles={
+  resumen:['Diagnóstico & North Star','El punto de partida del sprint'],
+  roadmap:['Roadmap 45 días','3 sprints de 15 días con metas medibles'],
+  growth:['Growth Lab','Experimentos de viralización priorizados'],
+  piezas:['Piezas & Ideas','Producción de 45 días con 3 ideas por pieza'],
+  guiones:['Guiones (reels/videos)','Guiones listos para grabar'],
+  procesos:['Optimizar procesos','Producir más en menos tiempo'],
+  seo:['SEO & Alcance','Capturar la demanda orgánica'],
+  retencion:['Retención · CRM','Exprimir el 60% de recompra'],
+  ads:['Meta Ads (S/800)','Pauta que trae compradores'],
+  competencia:['Competencia','Qué funciona y dónde está el hueco'],
+  productos:['Hipervínculos','Catálogo real para referencia y links'],
+  kpis:['Tablero KPIs','Medir para decidir cada 15 días']
+};
+const navBtns=[...document.querySelectorAll('#nav button')];
+const views=[...document.querySelectorAll('.view')];
+function go(v){
+  navBtns.forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  views.forEach(s=>s.classList.toggle('on',s.id===v));
+  document.getElementById('tt').textContent=titles[v][0];
+  document.getElementById('ts').textContent=titles[v][1];
+  [...document.querySelectorAll('#mobnav button')].forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+navBtns.forEach(b=>b.onclick=()=>go(b.dataset.v));
+const mob=document.getElementById('mobnav');
+Object.keys(titles).forEach(k=>{const b=document.createElement('button');b.dataset.v=k;b.textContent=titles[k][0];if(k==='resumen')b.classList.add('on');b.onclick=()=>go(k);mob.appendChild(b);});
+
+const LS='kucho_sprint_prod';
+function extra(){try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]}}
+function saveExtra(a){localStorage.setItem(LS,JSON.stringify(a))}
+function allProds(){return [...PRODUCTS, ...extra()]}
+function fmt(n){return n?('S/ '+Number(n).toFixed(2)):'—'}
+function fillFilters(){
+  const marcas=[...new Set(allProds().map(p=>p.m))].sort();
+  const cats=[...new Set(allProds().map(p=>p.c))].sort();
+  const fm=document.getElementById('fmarca'),fc=document.getElementById('fcat');
+  fm.length=1;fc.length=1;
+  marcas.forEach(m=>{if(m){const o=document.createElement('option');o.value=m;o.textContent=m;fm.appendChild(o)}});
+  cats.forEach(c=>{if(c){const o=document.createElement('option');o.value=c;o.textContent=c;fc.appendChild(o)}});
+}
+function render(){
+  const q=(document.getElementById('q').value||'').toLowerCase();
+  const fm=document.getElementById('fmarca').value, fc=document.getElementById('fcat').value;
+  const list=allProds().filter(p=>{const t=(p.n+' '+p.m+' '+p.c+' '+p.g).toLowerCase();return (!q||t.includes(q))&&(!fm||p.m===fm)&&(!fc||p.c===fc)});
+  document.getElementById('cnt').textContent='Catálogo · '+list.length+' modelos';
+  document.getElementById('plist').innerHTML=list.map(p=>{
+    const off=(p.a&&p.p&&p.a>p.p)?Math.round((1-p.p/p.a)*100):0;
+    return `<div class="card" style="padding:14px">
+      <div style="display:flex;justify-content:space-between;gap:8px"><span class="tag2">${p.m||'—'}</span><span class="tag2">${p.c||'—'}</span></div>
+      <h3 style="margin:8px 0 4px;font-size:14px">${p.n}</h3><div class="mini">${p.g||''}</div>
+      <div style="margin:8px 0"><b style="color:var(--lime);font-size:16px">${fmt(p.p)}</b>${off?` <span class="muted" style="text-decoration:line-through">${fmt(p.a)}</span> <span class="pill s3">-${off}%</span>`:''}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="copybtn" onclick="cp('${p.h}',this)">⧉ Copiar link</span><a class="copybtn" href="${p.h}" target="_blank" rel="noopener">↗ Abrir</a></div>
+    </div>`;}).join('')||'<p class="muted">Sin resultados.</p>';
+}
+function cp(t,el){navigator.clipboard.writeText(t).then(()=>{const o=el.textContent;el.textContent='✓ Copiado';el.style.color='var(--lime)';setTimeout(()=>{el.textContent=o;el.style.color=''},1200)})}
+function copyAll(){const t=allProds().map(p=>p.n+' — '+p.h).join('\n');navigator.clipboard.writeText(t).then(()=>alert('Se copiaron '+allProds().length+' enlaces.'))}
+function addProd(){const n=an.value.trim(),m=am.value.trim(),c=ac.value.trim(),h=ah.value.trim();if(!n||!h){alert('Pon al menos nombre y enlace.');return}const a=extra();a.push({n,m,c,g:'',h,p:0,a:0});saveExtra(a);an.value=am.value=ac.value=ah.value='';fillFilters();render();}
+['q','fmarca','fcat'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+fillFilters();render();
+</script>
+</body>
+</html>
